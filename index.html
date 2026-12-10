@@ -1239,10 +1239,9 @@
     }
 
     // ★ 小天使登入：第一隊~第十隊嚴格對應專屬代號，不可跨隊（3 組總關主密碼除外）
-    function loginAsAngel() {
+        function loginAsAngel() {
       let teamId = parseInt(document.getElementById("select-angel-team").value, 10);
-      const inputEl = document.getElementById("input-angel-code");
-      const code = (inputEl ? inputEl.value : "").trim();
+      const code = document.getElementById("input-angel-code").value.trim().toUpperCase();
       const isSuper = isValidMasterOrAdminPin(code);
 
       if (!teamId && isSuper) {
@@ -1253,23 +1252,36 @@
         return;
       }
       if (!code) {
-        alert("請輸入小天使專屬代號！");
+        alert("請輸入小天使代號！");
         return;
       }
 
-      const expectedPin = ANGEL_TEAM_PINS[teamId];
-      const isPassValid = isSuper || (expectedPin && code === expectedPin);
+      const expectedKey = `A${String(teamId).padStart(2, "0")}`;
+      const teamAngelObj = CONFIG.angelCodes && CONFIG.angelCodes[expectedKey];
+      const customAngelByKey = CONFIG.angelCodes && CONFIG.angelCodes[code];
+      const pinFromList = CONFIG.angelPins && CONFIG.angelPins[teamId];
+      const pinFromObj = teamAngelObj && teamAngelObj.pin;
+      const expectedPin = pinFromList || pinFromObj;
+      const validPin = CONFIG.angelPin || "8888";
+
+      const isPassValid =
+        isSuper ||
+        (expectedPin
+          ? code === String(expectedPin).trim().toUpperCase()
+          : (code === validPin.toUpperCase() ||
+             code === expectedKey ||
+             (customAngelByKey && customAngelByKey.teamId === teamId)));
 
       if (!isPassValid) {
-        alert(`小天使代號錯誤，或與所選的【第 ${teamId} 隊】不符！`);
+        alert("小天使驗證代號錯誤！");
         return;
       }
 
-      if (inputEl) inputEl.value = "";
       closeLoginPanels();
       saveRoleSession({ role: "angel", teamId, isSuperAdmin: isSuper });
       applySessionRole();
     }
+
 
     // ★ 總關主登入：支援 7062、20040521、19951004 三組最高權限密碼
     function loginAsMaster() {
