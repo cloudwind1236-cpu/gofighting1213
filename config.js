@@ -68,7 +68,7 @@ window.CUSTOM_GAME_CONFIG = {
     "A05": { teamId: 5,  pin: "230905",     secret1A2B: "5721" },
     "A06": { teamId: 6,  pin: "20261213",   secret1A2B: "4873" },
     "A07": { teamId: 7,  pin: "103543",     secret1A2B: "9580" },
-    "A08": { teamId: 8,  pin: "482153", secret1A2B: "6478" },
+    "A08": { teamId: 8,  pin: "482153",     secret1A2B: "6478" },
     "A09": { teamId: 9,  pin: "0987654321",     secret1A2B: "7245" },
     "A10": { teamId: 10, pin: "11081357",   secret1A2B: "5243" }
   },
