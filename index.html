@@ -4,6 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>關關難過關關過 - 實境解謎</title>
+  <script>
+    // ==========================================
+    // 🌐 內建瀏覽器偵測與強制跳轉外部瀏覽器 (LINE / FB / IG)
+    // ==========================================
+    (function () {
+      try {
+        var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+        var isLine = /Line\//i.test(ua);
+        if (isLine) {
+          var url = new URL(window.location.href);
+          if (!url.searchParams.has("openExternalBrowser")) {
+            url.searchParams.set("openExternalBrowser", "1");
+            window.location.replace(url.toString());
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -31,6 +49,40 @@
   </style>
 </head>
 <body class="min-h-screen pb-16">
+
+  <!-- ==========================================
+       🌐 強制跳轉外部瀏覽器全螢幕引導遮罩 (當仍在 LINE / FB / IG 內建瀏覽器時顯示)
+  =========================================== -->
+  <div id="inapp-browser-blocker" class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-5 no-print">
+    <div class="w-full max-w-sm bg-white border-4 border-amber-400 rounded-3xl p-6 text-center space-y-4 shadow-2xl animate-pop-in">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+        <i class="fa-solid fa-compass"></i>
+      </div>
+      <h2 class="text-2xl font-black text-slate-900">請使用外部瀏覽器開啟</h2>
+      <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+        偵測到你目前使用 <span class="text-rose-600 font-black">LINE 或社群軟體內建瀏覽器</span>，這會導致<span class="underline">相機無法掃描 QR 碼</span>或<span class="underline">小隊進度遺失</span>！
+      </p>
+
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-left space-y-2 text-xs font-black text-slate-800">
+        <div class="text-amber-800">📱 請依照以下步驟切換至 Chrome / Safari：</div>
+        <div>1. 點擊畫面右上角（或右下角）的 <span class="bg-white px-2 py-0.5 rounded border border-amber-300 text-rose-600">⋮</span> 或 <span class="bg-white px-2 py-0.5 rounded border border-amber-300 text-rose-600">分享圖示</span></div>
+        <div>2. 選擇 <span class="text-blue-600">【在預設瀏覽器中開啟】</span> 或 <span class="text-blue-600">【以 Safari 開啟】</span></div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button id="btn-force-chrome-intent" onclick="tryOpenExternalBrowser()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-3.5 rounded-2xl text-sm shadow-lg transition">
+          🚀 嘗試直接跳轉外部瀏覽器
+        </button>
+        <button onclick="copyGameUrlForExternal()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black py-3 rounded-2xl text-xs shadow transition">
+          📋 複製網址（手動貼到 Chrome / Safari）
+        </button>
+      </div>
+
+      <button onclick="dismissInAppBlocker()" class="text-[11px] font-bold text-slate-400 underline pt-1">
+        我已使用外部瀏覽器，繼續進入
+      </button>
+    </div>
+  </div>
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm no-print">
@@ -73,7 +125,7 @@
             <span class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">⚔️</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">2. 我是關主</span>
           </div>
-          <span class="text-xs font-black bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
+          <span class="text-xs font-black bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入密碼</span>
         </button>
 
         <button onclick="openLoginPanel('angel')" class="w-full flex items-center justify-between bg-white hover:bg-emerald-50/50 active:scale-[0.98] border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
@@ -81,7 +133,7 @@
             <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">👼</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">3. 我是隨隊小天使</span>
           </div>
-          <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
+          <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入密碼</span>
         </button>
 
         <button onclick="openLoginPanel('master')" class="w-full flex items-center justify-between bg-white hover:bg-amber-50/50 active:scale-[0.98] border-2 border-amber-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
@@ -111,7 +163,7 @@
           <div id="lobby-team-grid" class="grid grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto p-0.5"></div>
         </div>
 
-        <!-- 彈窗 2：關主代號 (B01~B10 或最高權限密碼) -->
+        <!-- 彈窗 2：關主專屬密碼 -->
         <div id="login-panel-boss" class="hidden bg-white border-2 border-rose-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-rose-600">我是關主</h3>
@@ -120,7 +172,7 @@
             </button>
           </div>
           <div class="space-y-3">
-            <input id="input-boss-code" type="text" placeholder="請輸入關主代號 (B01~B10)" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <input id="input-boss-code" type="password" placeholder="請輸入關主專屬密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
             <button onclick="loginAsBoss()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認進入
             </button>
@@ -137,7 +189,7 @@
           </div>
           <div class="space-y-3">
             <select id="select-angel-team" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black text-center text-base"></select>
-            <input id="input-angel-code" type="password" placeholder="請輸入小天使代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <input id="input-angel-code" type="password" placeholder="請輸入小天使專屬密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
             <button onclick="loginAsAngel()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認綁定小隊
             </button>
@@ -451,7 +503,7 @@
           </div>
         </div>
 
-        <!-- ★ 新增：現場參賽隊數即時切換列（8 隊 / 9 隊 / 10 隊，全場手機同步隱藏/顯示） -->
+        <!-- 現場參賽隊數即時切換列（8 隊 / 9 隊 / 10 隊，全場手機同步隱藏/顯示） -->
         <div class="flex items-center justify-between bg-amber-50/80 border border-amber-200 rounded-2xl p-2.5 gap-2">
           <span class="text-xs font-black text-amber-900 shrink-0">
             <i class="fa-solid fa-users mr-1 text-amber-600"></i>現場參賽隊數：
@@ -540,6 +592,77 @@
   </div>
 
   <script>
+    // ==========================================
+    // 🌐 內建瀏覽器檢查與跳轉控制
+    // ==========================================
+    function checkInAppBrowserEnvironment() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      const isLine = /Line\//i.test(ua);
+      const isOtherInApp = /(FBAN|FBAV|Instagram|MicroMessenger|Threads|Twitter|Snapchat)/i.test(ua);
+      const dismissed = sessionStorage.getItem("INAPP_BLOCKER_DISMISSED") === "1";
+
+      if ((isLine || isOtherInApp) && !dismissed) {
+        const blocker = document.getElementById("inapp-browser-blocker");
+        if (blocker) blocker.classList.remove("hidden");
+      }
+    }
+
+    function tryOpenExternalBrowser() {
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isLine = /Line\//i.test(ua);
+
+      if (isLine) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("openExternalBrowser", "1");
+        window.location.href = url.toString();
+        return;
+      }
+
+      if (isAndroid) {
+        const hostAndPath = window.location.host + window.location.pathname + window.location.search;
+        window.location.href = `intent://${hostAndPath}#Intent;scheme=https;package=com.android.chrome;end`;
+        return;
+      }
+
+      alert("iPhone 請點擊畫面右下角（或右上角）的「分享 / ⋯」按鈕，選擇【以 Safari 開啟】即可！");
+    }
+
+    function copyGameUrlForExternal() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(() => {
+          alert(`已複製活動網址：\n${cleanUrl}\n\n請打開手機的 Chrome 或 Safari 貼上網址即可！`);
+        }).catch(() => fallbackCopyText(cleanUrl));
+      } else {
+        fallbackCopyText(cleanUrl);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        alert(`已複製活動網址：\n${text}\n\n請打開手機的 Chrome 或 Safari 貼上網址即可！`);
+      } catch (e) {
+        prompt("請長按全選複製下方網址，再貼到 Chrome 或 Safari 開啟：", text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function dismissInAppBlocker() {
+      sessionStorage.setItem("INAPP_BLOCKER_DISMISSED", "1");
+      const blocker = document.getElementById("inapp-browser-blocker");
+      if (blocker) blocker.classList.add("hidden");
+    }
+
+    checkInAppBrowserEnvironment();
+
     // 10 小隊名稱與代表色
     const DEFAULT_TEAM_COLORS = [
       { id: 1,  colorName: "DoReMi",     hex: "#E63946", textHex: "#FFFFFF" },
@@ -703,6 +826,7 @@
       });
     }
 
+    // ★ 答案比對防呆（過濾所有中英文標點符號、書名號、引號、加號、句點與空白）
     function isTeamAnswerCorrect(teamId, qId, userAns) {
       const clean = (str) => String(str || "").replace(/[\s,，。．.、！!？?「」『』""''“”《》〈〉()（）:：；;+＋\/\\\-—_・·]/g, "").toUpperCase();
       const cleanedUser = clean(userAns);
@@ -812,7 +936,6 @@
       return { updatedAt: now, activeTeamCount: maxCount, finishCounter: 0, kahootStage: 1, teams };
     }
 
-    // ★ 取得目前全場啟用的隊伍數量（支援總關主即時切換 8 / 9 / 10 隊）
     function getActiveTeamCount() {
       const maxCount = CONFIG.teamCount || 10;
       if (STATE && typeof STATE.activeTeamCount === "number" && STATE.activeTeamCount >= 1 && STATE.activeTeamCount <= maxCount) {
@@ -1106,30 +1229,86 @@
       applySessionRole();
     }
 
+    // ★ 關主專屬密碼嚴格驗證（禁止直接輸入 B01~B10 或關卡名稱免密碼進入）
     function loginAsBoss() {
-      let rawInput = document.getElementById("input-boss-code").value.trim();
+      const rawInput = document.getElementById("input-boss-code").value.trim();
       if (!rawInput) {
-        alert("請輸入關主代號！");
+        alert("請輸入關主密碼！");
         return;
       }
-      let code = rawInput.toUpperCase();
-      const isSuper = isValidMasterOrAdminPin(code);
-      if (isSuper) code = "B01";
-
+      const code = rawInput.toUpperCase();
       const stations = CONFIG.bossStations || BOSS_STATIONS;
-      const matchedStation = stations.find(
+
+      // 1. 最高權限密碼 (1123 / 20040521 / 19951004)
+      if (isValidMasterOrAdminPin(code)) {
+        closeLoginPanels();
+        saveRoleSession({ role: "boss", bossCode: "B01", isSuperAdmin: true });
+        applySessionRole();
+        return;
+      }
+
+      // 2. 嚴格阻擋直接輸入 B01~B10 或關卡中文名稱
+      const isDirectStationCode = stations.some(
         s => s.bossCode.toUpperCase() === code || s.name === rawInput
       );
-
-      if (!matchedStation) {
-        alert("關主代號錯誤！請輸入 B01 ~ B10 或關卡名稱");
+      if (isDirectStationCode) {
+        alert("請輸入【關主專屬密碼】，不可直接輸入關卡代號 (B01~B10) 進入！");
         return;
       }
+
+      // 3. 比對 config.js 中各關主的專屬密碼
+      let matchedStation = null;
+
+      if (CONFIG.bossCodes && typeof CONFIG.bossCodes === "object") {
+        if (CONFIG.bossCodes[rawInput] || CONFIG.bossCodes[code]) {
+          const entry = CONFIG.bossCodes[rawInput] || CONFIG.bossCodes[code];
+          const bCode = (entry.bossCode || "").toUpperCase();
+          matchedStation = stations.find(s => s.bossCode.toUpperCase() === bCode) || stations[0];
+        } else {
+          for (const st of stations) {
+            const bKey = st.bossCode.toUpperCase();
+            const entry = CONFIG.bossCodes[bKey] || CONFIG.bossCodes[st.bossCode];
+            const pinVal = (entry && typeof entry === "object") ? (entry.pin || entry.password) : entry;
+            if (pinVal && String(pinVal).trim().toUpperCase() === code) {
+              matchedStation = st;
+              break;
+            }
+          }
+        }
+      }
+
+      if (!matchedStation && CONFIG.bossPins && typeof CONFIG.bossPins === "object") {
+        for (const st of stations) {
+          const pinVal = CONFIG.bossPins[st.bossCode] || CONFIG.bossPins[st.bossCode.toUpperCase()] || CONFIG.bossPins[st.index];
+          if (pinVal && String(pinVal).trim().toUpperCase() === code) {
+            matchedStation = st;
+            break;
+          }
+        }
+      }
+
+      if (!matchedStation) {
+        matchedStation = stations.find(s => {
+          const pinVal = s.pin || s.password;
+          return pinVal && String(pinVal).trim().toUpperCase() === code;
+        });
+      }
+
+      if (!matchedStation && CONFIG.bossPin && String(CONFIG.bossPin).trim().toUpperCase() === code) {
+        matchedStation = stations[0];
+      }
+
+      if (!matchedStation) {
+        alert("關主密碼錯誤！請確認輸入的是正確的關主專屬密碼。");
+        return;
+      }
+
       closeLoginPanels();
-      saveRoleSession({ role: "boss", bossCode: matchedStation.bossCode, isSuperAdmin: isSuper });
+      saveRoleSession({ role: "boss", bossCode: matchedStation.bossCode, isSuperAdmin: false });
       applySessionRole();
     }
 
+    // ★ 隨隊小天使密碼驗證（完整支援 config.js 中各隊個別 pin 與互換設定）
     function loginAsAngel() {
       let teamId = parseInt(document.getElementById("select-angel-team").value, 10);
       const code = document.getElementById("input-angel-code").value.trim().toUpperCase();
@@ -1143,7 +1322,7 @@
         return;
       }
       if (!code) {
-        alert("請輸入小天使代號！");
+        alert("請輸入小天使專屬密碼！");
         return;
       }
 
@@ -1855,7 +2034,7 @@
         },
         () => {}
       ).catch(() => {
-        alert("無法開啟相機，請確認已允許瀏覽器的相機權限！");
+        alert("無法開啟相機，請確認已允許瀏覽器的相機權限，或確認已使用外部瀏覽器（Chrome / Safari）開啟網頁！");
         stopCameraScanner();
       });
     }
@@ -2108,7 +2287,6 @@
       }
     }
 
-    // ★ 總關主即時切換現場參賽隊數（8 / 9 / 10 隊）
     async function masterSetActiveTeamCount(count) {
       const current = getActiveTeamCount();
       if (current === count) return;
@@ -2157,7 +2335,6 @@
     function renderMasterView() {
       const activeCount = getActiveTeamCount();
 
-      // 更新 8隊 / 9隊 / 10隊 按鈕高亮狀態
       [8, 9, 10].forEach(num => {
         const btn = document.getElementById(`btn-team-count-${num}`);
         if (!btn) return;
