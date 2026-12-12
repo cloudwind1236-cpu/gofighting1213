@@ -12,8 +12,8 @@
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <!-- 讀取獨立題庫設定檔 config.js（若無此檔案，系統會自動啟用內建題庫） -->
-  <script src="config.js" onerror="console.log('未偵測到外部 config.js，已自動啟用內建預設題庫')"></script>
+  <!-- 讀取獨立題庫設定檔 config.js -->
+  <script src="config.js"></script>
   <style>
     body { font-family: 'Noto Sans TC', sans-serif; overflow-x: hidden; background-color: #F1F5F9; color: #0F172A; }
     @keyframes pop-in {
@@ -43,7 +43,7 @@
     </div>
     <div id="role-status-bar" class="hidden items-center gap-2 shrink-0">
       <span id="current-role-badge" class="text-xs font-black bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200"></span>
-      <button type="button" onclick="openLogoutModal()" class="text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 transition">
+      <button onclick="openLogoutModal()" class="text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 transition">
         <i class="fa-solid fa-lock mr-1"></i>切換
       </button>
     </div>
@@ -60,7 +60,7 @@
       </div>
 
       <div class="grid grid-cols-1 gap-3.5">
-        <button type="button" onclick="openLoginPanel('team')" class="w-full flex items-center justify-between bg-white hover:bg-blue-50/50 active:scale-[0.98] border-2 border-blue-500 rounded-2xl p-4 sm:p-5 transition shadow-md cursor-pointer">
+        <button onclick="openLoginPanel('team')" class="w-full flex items-center justify-between bg-white hover:bg-blue-50/50 active:scale-[0.98] border-2 border-blue-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
           <div class="flex items-center gap-3.5">
             <span class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">🏃</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">1. 我是闖關小隊</span>
@@ -68,7 +68,7 @@
           <span class="text-xs font-black bg-blue-100 text-blue-700 px-3 py-1.5 rounded-full shrink-0">點擊選擇小隊</span>
         </button>
 
-        <button type="button" onclick="openLoginPanel('boss')" class="w-full flex items-center justify-between bg-white hover:bg-rose-50/50 active:scale-[0.98] border-2 border-rose-500 rounded-2xl p-4 sm:p-5 transition shadow-md cursor-pointer">
+        <button onclick="openLoginPanel('boss')" class="w-full flex items-center justify-between bg-white hover:bg-rose-50/50 active:scale-[0.98] border-2 border-rose-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
           <div class="flex items-center gap-3.5">
             <span class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">⚔️</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">2. 我是關主</span>
@@ -76,7 +76,7 @@
           <span class="text-xs font-black bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
         </button>
 
-        <button type="button" onclick="openLoginPanel('angel')" class="w-full flex items-center justify-between bg-white hover:bg-emerald-50/50 active:scale-[0.98] border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 transition shadow-md cursor-pointer">
+        <button onclick="openLoginPanel('angel')" class="w-full flex items-center justify-between bg-white hover:bg-emerald-50/50 active:scale-[0.98] border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
           <div class="flex items-center gap-3.5">
             <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">👼</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">3. 我是隨隊小天使</span>
@@ -84,7 +84,7 @@
           <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
         </button>
 
-        <button type="button" onclick="openLoginPanel('master')" class="w-full flex items-center justify-between bg-white hover:bg-amber-50/50 active:scale-[0.98] border-2 border-amber-500 rounded-2xl p-4 sm:p-5 transition shadow-md cursor-pointer">
+        <button onclick="openLoginPanel('master')" class="w-full flex items-center justify-between bg-white hover:bg-amber-50/50 active:scale-[0.98] border-2 border-amber-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
           <div class="flex items-center gap-3.5">
             <span class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shrink-0 shadow">👑</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">4. 我是總關主</span>
@@ -104,25 +104,25 @@
         <div id="login-panel-team" class="hidden bg-white border-2 border-blue-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-blue-600">點擊選擇小隊（一隊限一機）</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
           <div id="lobby-team-grid" class="grid grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto p-0.5"></div>
         </div>
 
-        <!-- 彈窗 2：關主專屬代號 -->
+        <!-- 彈窗 2：關主代號 (B01~B10 或最高權限密碼) -->
         <div id="login-panel-boss" class="hidden bg-white border-2 border-rose-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-rose-600">我是關主</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
           <div class="space-y-3">
-            <input id="input-boss-code" type="password" placeholder="請輸入本關專屬關主代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
-            <button type="button" onclick="loginAsBoss()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
-              確認進入本關
+            <input id="input-boss-code" type="text" placeholder="請輸入關主代號 (B01~B10)" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <button onclick="loginAsBoss()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
+              確認進入
             </button>
           </div>
         </div>
@@ -131,14 +131,14 @@
         <div id="login-panel-angel" class="hidden bg-white border-2 border-emerald-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-emerald-600">我是隨隊小天使</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
           <div class="space-y-3">
             <select id="select-angel-team" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black text-center text-base"></select>
-            <input id="input-angel-code" type="password" inputmode="numeric" placeholder="請輸入該隊小天使專屬代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
-            <button type="button" onclick="loginAsAngel()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
+            <input id="input-angel-code" type="password" placeholder="請輸入小天使代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <button onclick="loginAsAngel()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認綁定小隊
             </button>
           </div>
@@ -148,13 +148,13 @@
         <div id="login-panel-master" class="hidden bg-white border-2 border-amber-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-amber-600">我是總關主</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
           <div class="space-y-3">
-            <input id="input-master-pin" type="password" inputmode="numeric" placeholder="請輸入總關主最高權限密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-amber-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black tracking-widest text-center text-base">
-            <button type="button" onclick="loginAsMaster()" class="w-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-xl text-base shadow-lg transition">
+            <input id="input-master-pin" type="password" inputmode="numeric" placeholder="請輸入總關主密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-amber-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black tracking-widest text-center text-base">
+            <button onclick="loginAsMaster()" class="w-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認進入
             </button>
           </div>
@@ -164,14 +164,14 @@
         <div id="login-panel-logout" class="hidden bg-white border-2 border-slate-300 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-slate-800"><i class="fa-solid fa-lock text-rose-500 mr-1.5"></i>切換身分驗證</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
-          <p class="text-xs text-slate-500 font-bold text-center">本身分已鎖定，如需切換請由總關主輸入最高權限密碼：</p>
+          <p class="text-xs text-slate-500 font-bold text-center">為防止誤觸或換隊，請由工作人員輸入解鎖碼：</p>
           <div class="space-y-3">
-            <input id="input-logout-pin" type="password" inputmode="numeric" placeholder="請輸入最高權限解鎖密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black tracking-widest text-center text-base">
-            <button type="button" onclick="confirmLogoutWithPin()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
+            <input id="input-logout-pin" type="password" inputmode="numeric" placeholder="請輸入工作人員解鎖密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black tracking-widest text-center text-base">
+            <button onclick="confirmLogoutWithPin()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認解鎖並切換身分
             </button>
           </div>
@@ -181,22 +181,22 @@
         <div id="login-panel-reset" class="hidden bg-white border-2 border-rose-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-rose-600"><i class="fa-solid fa-rotate-left mr-1.5"></i>重置與歸零待機設定</h3>
-            <button type="button" onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <button onclick="closeLoginPanels()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
           <div class="space-y-3">
-            <button type="button" onclick="masterResetKeepDevices()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black p-4 rounded-2xl text-left shadow-md transition space-y-1">
+            <button onclick="masterResetKeepDevices()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black p-4 rounded-2xl text-left shadow-md transition space-y-1">
               <div class="text-sm text-amber-300">🔄 選項 1：歸零待機（保留手機綁定）</div>
-              <div class="text-xs text-slate-300 font-normal leading-relaxed">將全場時間歸零 00:00 並清空已收集提示，但【不踢出】目前已登入的小隊、關主與小天使手機。</div>
+              <div class="text-xs text-slate-300 font-normal leading-relaxed">將全場時間歸零 00:00 並清空已收集提示，但【不踢出】目前已登入的小隊手機。</div>
             </button>
 
-            <button type="button" onclick="masterResetGame()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black p-4 rounded-2xl text-left shadow-md transition space-y-1">
+            <button onclick="masterResetGame()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black p-4 rounded-2xl text-left shadow-md transition space-y-1">
               <div class="text-sm">🚨 選項 2：徹底重置全場（解除所有手機綁定）</div>
-              <div class="text-xs text-rose-100 font-normal leading-relaxed">清空所有進度、時間歸零 00:00，並【強制解除】全部小隊、關主與小天使的手機綁定，退回選擇身分首頁。</div>
+              <div class="text-xs text-rose-100 font-normal leading-relaxed">清空所有進度、時間歸零 00:00，並【強制解除】所有小隊的手機綁定鎖。</div>
             </button>
 
-            <button type="button" onclick="closeLoginPanels()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-xs">
+            <button onclick="closeLoginPanels()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-xs">
               取消返回
             </button>
           </div>
@@ -206,28 +206,28 @@
     </div>
 
     <!-- ==========================================
-         ★ 總關主最高權限萬用切換列（僅限輸入 7062 / 20040521 / 19951004 最高權限時顯示）
+         總關主與最高權限萬用切換列
     =========================================== -->
     <div id="super-admin-switcher" class="hidden mb-4 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-400 rounded-3xl p-4 space-y-3 shadow-md">
       <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
         <div class="flex items-center gap-1.5">
-          <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-sm">👑 最高權限萬用切換</span>
-          <span class="text-xs font-black text-slate-700">一鍵巡視各關主與小天使</span>
+          <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-sm">👑 總關主萬用切換</span>
+          <span class="text-xs font-black text-slate-700">一鍵切換關主與小天使</span>
         </div>
-        <button type="button" id="super-master-jump-btn" onclick="superJumpToMaster()" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 font-black px-3 py-1.5 rounded-xl shadow-sm transition shrink-0">
+        <button id="super-master-jump-btn" onclick="superJumpToMaster()" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 font-black px-3 py-1.5 rounded-xl shadow-sm transition shrink-0">
           👑 返回總關主控台
         </button>
       </div>
 
       <!-- 10 個關主快速切換按鈕 -->
       <div class="space-y-1.5">
-        <div class="text-[11px] font-black text-rose-700">⚔️ 點擊直接切換【10 位關主】：</div>
+        <div class="text-[11px] font-black text-rose-700">⚔️ 點擊直接切換【10 位關主 (B01 ~ B10)】：</div>
         <div id="super-boss-switch-grid" class="grid grid-cols-5 gap-1.5"></div>
       </div>
 
-      <!-- 10 個小天使快速切換按鈕 -->
+      <!-- 隨隊小天使快速切換按鈕 (隨隊數 8/9/10 自動連動) -->
       <div class="space-y-1.5 pt-1">
-        <div class="text-[11px] font-black text-emerald-700">👼 點擊直接切換【10 隊隨隊小天使】：</div>
+        <div class="text-[11px] font-black text-emerald-700">👼 點擊直接切換【各隊隨隊小天使】：</div>
         <div id="super-angel-switch-grid" class="grid grid-cols-5 gap-1.5"></div>
       </div>
     </div>
@@ -236,7 +236,6 @@
          1. 闖關小隊端 (Team View)
     =========================================== -->
     <section id="view-team" class="hidden space-y-4">
-      <!-- 第一區塊：頂部小隊計時資訊卡 -->
       <div id="team-top-card" class="bg-white border-4 rounded-3xl p-4 sm:p-5 shadow-md">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -276,13 +275,13 @@
               <span class="text-sm">📱 手機搜尋時間倒數：</span>
               <span id="team-phone-countdown-timer" class="text-2xl font-mono bg-white text-rose-600 px-3 py-0.5 rounded-xl shadow-sm">02:00</span>
             </div>
-            <button type="button" onclick="stopPhoneLifelineCountdown(currentSession.teamId)" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-black py-2.5 rounded-xl shadow transition">
+            <button onclick="stopPhoneLifelineCountdown(currentSession.teamId)" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-black py-2.5 rounded-xl shadow transition">
               <i class="fa-solid fa-stop mr-1"></i>已查到答案，提前結束倒數
             </button>
           </div>
 
           <!-- 「我有答案了」色塊按鈕 -->
-          <button type="button" onclick="toggleHaveAnswerFloatingBox()" id="team-have-answer-btn" class="w-full p-3 rounded-2xl border-2 border-rose-300 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 active:scale-[0.98] text-white shadow-md flex items-center justify-center gap-2 transition">
+          <button onclick="toggleHaveAnswerFloatingBox()" id="team-have-answer-btn" class="w-full p-3 rounded-2xl border-2 border-rose-300 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 active:scale-[0.98] text-white shadow-md flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-flag-checkered text-base"></i>
             <span class="text-base font-black tracking-wider">我有答案了</span>
           </button>
@@ -300,17 +299,6 @@
         </div>
       </div>
 
-      <!-- ★ 新增區塊：1A2B 終極密碼即時紀錄卡（與隨隊小天使同步） -->
-      <div id="team-1a2b-card" class="bg-white border-2 border-emerald-400 rounded-3xl p-4 space-y-2.5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h3 class="font-black text-slate-800 text-base"><i class="fa-solid fa-hashtag text-emerald-600 mr-1.5"></i>1A2B 終極密碼紀錄</h3>
-          <span id="team-1a2b-count-badge" class="text-xs font-black bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">已猜 0 次</span>
-        </div>
-        <div id="team-1a2b-history-list" class="space-y-1.5 max-h-40 overflow-y-auto">
-          <p class="text-xs text-slate-400 font-bold">向隨隊小天使猜 4 位數密碼後，幾 A 幾 B 紀錄會自動顯示在這裡！</p>
-        </div>
-      </div>
-
       <!-- 獨立區塊：10 個關主挑戰區 -->
       <div id="team-boss-section-card" class="border-2 rounded-3xl p-4 space-y-3 shadow-sm transition-colors relative">
         <div class="flex items-center justify-between">
@@ -321,10 +309,8 @@
           <span id="team-boss-progress" class="text-xs font-black bg-white/90 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full">0 / 10</span>
         </div>
 
-        <!-- ⚔️01 ~ ⚔️10 按鈕網格 -->
         <div id="team-boss-grid" class="grid grid-cols-5 gap-2 pt-1"></div>
 
-        <!-- 關主浮動文字框 -->
         <div id="team-boss-floating-box" onclick="closeBossFloatingBox()" class="hidden animate-pop-in cursor-pointer bg-white border-4 border-rose-500 rounded-2xl p-5 text-center shadow-2xl space-y-2 mt-2">
           <div id="boss-float-badge" class="inline-block text-xs font-black bg-rose-100 text-rose-700 px-3 py-0.5 rounded-full">⚔️ 關卡 01</div>
           <div id="boss-float-name" class="text-3xl font-black text-slate-900 tracking-wide py-1">補給站</div>
@@ -342,25 +328,18 @@
           <h3 class="font-black text-slate-800 text-base"><i class="fa-solid fa-qrcode text-blue-600 mr-1.5"></i>掃描場地 QR 碼</h3>
         </div>
 
-        <!-- 放大版「開啟相機」按鈕 -->
-        <button type="button" onclick="toggleCameraScanner()" id="btn-camera-toggle" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-lg font-black py-4 px-6 rounded-2xl shadow-md flex items-center justify-center gap-2.5 transition">
+        <button onclick="toggleCameraScanner()" id="btn-camera-toggle" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-lg font-black py-4 px-6 rounded-2xl shadow-md flex items-center justify-center gap-2.5 transition">
           <i class="fa-solid fa-camera text-xl"></i>開啟相機
         </button>
 
         <div id="qr-reader-container" class="hidden bg-black rounded-2xl overflow-hidden border-2 border-blue-500">
           <div id="qr-reader" class="w-full"></div>
-          <div class="bg-slate-900 text-amber-300 text-[11px] font-bold text-center py-2 px-3">
-            💡 蘋果手機若較難對焦，請將手機拿遠約 15~20 公分並避免反光
-          </div>
         </div>
 
-        <!-- 寶箱卡 與 小天使卡 按鈕列 -->
         <div id="team-folder-quick-btns" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
 
-        <!-- 寶箱卡 / 小天使卡 專屬浮動說明視窗 -->
         <div id="team-card-floating-box" onclick="closeCardFloatingBox()" class="hidden animate-pop-in cursor-pointer bg-white border-4 rounded-2xl p-5 text-center shadow-2xl space-y-2.5 mt-2"></div>
 
-        <!-- 只有透過相機實際掃描到「寶箱鑰匙 QR 碼」時，才會展開此處的 10 隊資料夾面板 -->
         <div id="team-active-clue-panel" class="hidden bg-white border-4 border-blue-400 rounded-2xl p-4 space-y-3 shadow-lg mt-2"></div>
       </div>
 
@@ -375,11 +354,11 @@
     </section>
 
     <!-- ==========================================
-         2. 關主端 (Boss View - 鎖定單一關卡不可跳關 + 選單防閃動 + 發送前二次確認)
+         2. 關主端 (Boss View)
     =========================================== -->
     <section id="view-boss" class="hidden space-y-4">
       <div class="bg-white border-2 border-rose-500 rounded-3xl p-5 space-y-2 shadow-md">
-        <span id="boss-badge-code" class="bg-rose-600 text-white text-xs font-black px-3 py-1 rounded-full">本關關主</span>
+        <span id="boss-badge-code" class="bg-rose-600 text-white text-xs font-black px-3 py-1 rounded-full">關主 B01</span>
         <h2 id="boss-header-title" class="text-2xl font-black text-slate-800 pt-1">補給站</h2>
         <p id="boss-task-desc" class="text-xs font-bold text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-200"></p>
         <div class="text-xs text-rose-700 font-black bg-rose-50 p-3 rounded-2xl border border-rose-200">
@@ -390,23 +369,23 @@
       <div class="bg-white border border-slate-200 rounded-3xl p-5 space-y-4 shadow-sm">
         <div>
           <label class="block text-sm font-black text-slate-700 mb-1.5">步驟 1：選擇站在你面前的小隊</label>
-          <select id="boss-select-team" onchange="renderBossClueSelector(true)" class="w-full bg-slate-50 border-2 border-slate-300 rounded-2xl px-4 py-3.5 text-slate-800 font-black text-base"></select>
+          <select id="boss-select-team" onchange="renderBossClueSelector()" class="w-full bg-slate-50 border-2 border-slate-300 rounded-2xl px-4 py-3.5 text-slate-800 font-black text-base"></select>
         </div>
 
         <div>
-          <label class="block text-sm font-black text-slate-700 mb-1.5">步驟 2：本關專屬發放提示（已鎖定本關）</label>
-          <select id="boss-select-clue" onchange="updateBossPreviewText()" disabled class="w-full bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-3 text-slate-800 font-black text-sm opacity-90 cursor-not-allowed"></select>
+          <label class="block text-sm font-black text-slate-700 mb-1.5">步驟 2：確認本關發放的提示</label>
+          <select id="boss-select-clue" onchange="updateBossPreviewText()" class="w-full bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-3 text-slate-800 font-black text-sm"></select>
         </div>
 
         <div class="space-y-3 pt-2">
-          <label class="block text-sm font-black text-slate-700">步驟 3：點擊判定結果（點擊後將跳出確認視窗）</label>
+          <label class="block text-sm font-black text-slate-700">步驟 3：點擊判定結果（小隊手機將立即跳出視窗）</label>
 
-          <button type="button" onclick="bossJudge('pass')" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-black py-4 px-5 rounded-2xl shadow-md flex items-center justify-between transition">
+          <button onclick="bossJudge('pass')" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-black py-4 px-5 rounded-2xl shadow-md flex items-center justify-between transition">
             <span class="text-lg">✅ 通過（發送提示）</span>
             <i class="fa-solid fa-circle-check text-2xl"></i>
           </button>
 
-          <button type="button" onclick="bossJudge('fail')" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-black py-4 px-5 rounded-2xl shadow-md flex items-center justify-between transition">
+          <button onclick="bossJudge('fail')" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-black py-4 px-5 rounded-2xl shadow-md flex items-center justify-between transition">
             <span class="text-lg">❌ 失敗（+<span id="boss-fail-sec-label">60</span>秒 並發送提示）</span>
             <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
           </button>
@@ -415,42 +394,30 @@
     </section>
 
     <!-- ==========================================
-         3. 小天使端 (Angel View - 新增 +10秒 違規扣分按鈕)
+         3. 小天使端 (Angel View)
     =========================================== -->
     <section id="view-angel" class="hidden space-y-4">
-      <div class="bg-white border-2 border-emerald-500 rounded-3xl p-4 space-y-3 shadow-md">
-        <div class="flex items-center justify-between">
-          <div>
-            <span id="angel-badge-code" class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">隨隊小天使</span>
-            <h2 id="angel-header-title" class="text-xl font-black text-slate-800 mt-1.5">DoReMi (第 1 小隊)</h2>
-            <div id="angel-team-penalty-badge" class="text-xs font-black text-rose-600 mt-0.5">目前累計獎懲：+0 秒</div>
-          </div>
-          <div class="text-right bg-amber-50 px-3.5 py-2 rounded-2xl border-2 border-amber-300">
-            <div class="text-[11px] font-bold text-amber-800">本隊第一題密碼</div>
-            <div id="angel-secret-display" class="text-xl font-mono font-black text-rose-600 tracking-widest">7943</div>
-          </div>
+      <div class="bg-white border-2 border-emerald-500 rounded-3xl p-4 flex items-center justify-between shadow-md">
+        <div>
+          <span id="angel-badge-code" class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">隨隊小天使</span>
+          <h2 id="angel-header-title" class="text-xl font-black text-slate-800 mt-1.5">DoReMi (第 1 小隊)</h2>
         </div>
-
-        <!-- ★ 新增：小天使違規扣分 (+10秒) 按鈕 -->
-        <button type="button" onclick="addTeamPenalty10Sec(currentSession.teamId, '隨隊小天使')" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-black py-3 px-4 rounded-2xl text-sm shadow flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>⚠️ 違規扣分：時間 +10 秒（同步顯示於小隊畫面）</span>
-        </button>
+        <div class="text-right bg-amber-50 px-3.5 py-2 rounded-2xl border-2 border-amber-300">
+          <div class="text-[11px] font-bold text-amber-800">本隊第一題密碼</div>
+          <div id="angel-secret-display" class="text-xl font-mono font-black text-rose-600 tracking-widest">7943</div>
+        </div>
       </div>
 
       <!-- 1A2B 防呆自動計算機 -->
       <div class="bg-white border border-slate-200 rounded-3xl p-5 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h3 class="font-black text-base text-emerald-700"><i class="fa-solid fa-calculator mr-1.5"></i>1A2B 終極密碼自動比對機</h3>
-          <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">計算後自動同步給小隊</span>
-        </div>
+        <h3 class="font-black text-base text-emerald-700"><i class="fa-solid fa-calculator mr-1.5"></i>1A2B 終極密碼自動比對機</h3>
         <div class="flex gap-2">
           <input id="angel-1a2b-input" type="text" inputmode="numeric" maxlength="4" placeholder="輸入小隊猜的 4 位數" class="flex-1 min-w-0 bg-slate-50 border-2 border-slate-300 rounded-2xl px-3 py-3 text-xl font-mono font-black text-slate-800 tracking-widest text-center">
-          <button type="button" onclick="checkAngel1A2B()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black px-6 py-3 rounded-2xl shadow shrink-0">計算</button>
+          <button onclick="checkAngel1A2B()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black px-6 py-3 rounded-2xl shadow shrink-0">計算</button>
         </div>
 
-        <div id="angel-1a2b-result-box" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-center space-y-0.5">
-          <div class="text-xs font-bold text-emerald-700">請回答小隊（已同步至小隊手機）：</div>
+        <div id="angel-1a2b-result-box" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-center">
+          <div class="text-xs font-bold text-emerald-700">請回答小隊：</div>
           <div id="angel-1a2b-big-text" class="text-4xl font-black text-emerald-600 font-mono tracking-wider">2A1B</div>
         </div>
 
@@ -465,32 +432,44 @@
     </section>
 
     <!-- ==========================================
-         4. 總關主端 (Master View)
+         4. 總關主端 (Master View - 含現場 8/9/10 隊即時切換鈕)
     =========================================== -->
     <section id="view-master" class="hidden space-y-4">
       <div class="bg-white border-2 border-amber-500 rounded-3xl p-4 space-y-3 shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-xl font-black text-slate-800">👑 總關主控台</h2>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="masterStartAllTimers()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-black px-3.5 py-2.5 rounded-xl shadow">
+            <button onclick="masterStartAllTimers()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-black px-3.5 py-2.5 rounded-xl shadow">
               <i class="fa-solid fa-play mr-1"></i>開始計時 (全場 00:00 起跑)
             </button>
-            <button type="button" onclick="openPrintModal()" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-black px-3 py-2.5 rounded-xl shadow">
+            <button onclick="openPrintModal()" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-black px-3 py-2.5 rounded-xl shadow">
               <i class="fa-solid fa-print mr-1"></i>列印QR碼
             </button>
-            <button type="button" onclick="openLoginPanel('reset')" class="bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 text-xs font-black px-3 py-2.5 rounded-xl border border-rose-300">
+            <button onclick="openLoginPanel('reset')" class="bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 text-xs font-black px-3 py-2.5 rounded-xl border border-rose-300">
               <i class="fa-solid fa-rotate-left mr-1"></i>重置 / 歸零待機
             </button>
+          </div>
+        </div>
+
+        <!-- ★ 新增：現場參賽隊數即時切換列（8 隊 / 9 隊 / 10 隊，全場手機同步隱藏/顯示） -->
+        <div class="flex items-center justify-between bg-amber-50/80 border border-amber-200 rounded-2xl p-2.5 gap-2">
+          <span class="text-xs font-black text-amber-900 shrink-0">
+            <i class="fa-solid fa-users mr-1 text-amber-600"></i>現場參賽隊數：
+          </span>
+          <div class="grid grid-cols-3 gap-1.5 flex-1 max-w-[240px]">
+            <button onclick="masterSetActiveTeamCount(8)" id="btn-team-count-8" class="py-1.5 px-2 rounded-xl text-xs font-black border transition">8 隊</button>
+            <button onclick="masterSetActiveTeamCount(9)" id="btn-team-count-9" class="py-1.5 px-2 rounded-xl text-xs font-black border transition">9 隊</button>
+            <button onclick="masterSetActiveTeamCount(10)" id="btn-team-count-10" class="py-1.5 px-2 rounded-xl text-xs font-black border transition">10 隊</button>
           </div>
         </div>
       </div>
 
       <!-- 總關主頁籤切換 -->
       <div class="grid grid-cols-2 gap-2 bg-slate-200 p-1 rounded-2xl">
-        <button type="button" onclick="switchMasterTab('monitor')" id="tab-btn-monitor" class="bg-white text-slate-900 shadow font-black py-2.5 rounded-xl text-xs transition">
+        <button onclick="switchMasterTab('monitor')" id="tab-btn-monitor" class="bg-white text-slate-900 shadow font-black py-2.5 rounded-xl text-xs transition">
           📋 各隊狀態 ＆ 提示明細 ＆ 停錶
         </button>
-        <button type="button" onclick="switchMasterTab('kahoot')" id="tab-btn-kahoot" class="text-slate-600 font-black py-2.5 rounded-xl text-xs transition">
+        <button onclick="switchMasterTab('kahoot')" id="tab-btn-kahoot" class="text-slate-600 font-black py-2.5 rounded-xl text-xs transition">
           🏆 Kahoot 動態排行榜
         </button>
       </div>
@@ -502,7 +481,7 @@
             <div class="text-base">📱 <span id="master-phone-team-label" class="underline">第 1 小隊</span> 手機求救倒數中！</div>
             <div id="master-phone-timer-digits" class="text-2xl font-mono bg-white text-rose-600 px-3 py-1 rounded-xl shadow-sm">02:00</div>
           </div>
-          <button type="button" onclick="stopAllPhoneLifelines()" class="w-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-black py-2.5 rounded-xl shadow">
+          <button onclick="stopAllPhoneLifelines()" class="w-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-black py-2.5 rounded-xl shadow">
             <i class="fa-solid fa-stop mr-1"></i>提前停止倒數
           </button>
         </div>
@@ -513,13 +492,13 @@
       <!-- 頁籤 2：Kahoot 排行榜 -->
       <div id="master-tab-kahoot" class="hidden bg-white border border-slate-200 rounded-3xl p-4 space-y-4 shadow-sm">
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="setKahootStage(1)" id="kahoot-btn-1" class="bg-blue-600 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
+          <button onclick="setKahootStage(1)" id="kahoot-btn-1" class="bg-blue-600 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
             1. 順序分
           </button>
-          <button type="button" onclick="setKahootStage(2)" id="kahoot-btn-2" class="bg-purple-600 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
+          <button onclick="setKahootStage(2)" id="kahoot-btn-2" class="bg-purple-600 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
             2. +答題分
           </button>
-          <button type="button" onclick="setKahootStage(3)" id="kahoot-btn-3" class="bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
+          <button onclick="setKahootStage(3)" id="kahoot-btn-3" class="bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs font-black py-2.5 px-2 rounded-xl shadow">
             🔥 3. 總時間翻盤
           </button>
         </div>
@@ -537,7 +516,7 @@
       <h3 id="alert-title" class="text-2xl font-black text-slate-800">恭喜過關！</h3>
       <p id="alert-message" class="text-sm text-slate-600 font-bold leading-relaxed"></p>
       <div id="alert-hint-box" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-slate-900 font-black text-base shadow-inner leading-relaxed"></div>
-      <button type="button" onclick="closeFullscreenAlert()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-black py-3.5 rounded-2xl text-base shadow-lg transition">
+      <button onclick="closeFullscreenAlert()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-black py-3.5 rounded-2xl text-base shadow-lg transition">
         收到！繼續闖關
       </button>
     </div>
@@ -552,8 +531,8 @@
           <p class="text-xs text-slate-500 font-bold">相容先前已印出的 CLUE01~CLUE15，底部虛線小字供工作人員辨識，張貼時可摺起或剪下</p>
         </div>
         <div class="flex gap-2 shrink-0">
-          <button type="button" onclick="window.print()" class="bg-blue-600 text-white font-black px-4 py-2 rounded-xl text-xs">立即列印</button>
-          <button type="button" onclick="closePrintModal()" class="bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs">關閉</button>
+          <button onclick="window.print()" class="bg-blue-600 text-white font-black px-4 py-2 rounded-xl text-xs">立即列印</button>
+          <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs">關閉</button>
         </div>
       </div>
       <div id="print-area" class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2"></div>
@@ -561,28 +540,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // 安全儲存空間輔助函式（防止 LINE / 無痕模式 / 本機開啟崩潰）
-    // ==========================================
-    const memoryStorageFallback = {};
-    function safeGetStorage(key) {
-      try {
-        return sessionStorage.getItem(key) || localStorage.getItem(key) || memoryStorageFallback[key] || null;
-      } catch (e) {
-        return memoryStorageFallback[key] || null;
-      }
-    }
-    function safeSetStorage(key, val) {
-      memoryStorageFallback[key] = val;
-      try { sessionStorage.setItem(key, val); } catch (e) {}
-      try { localStorage.setItem(key, val); } catch (e) {}
-    }
-    function safeRemoveStorage(key) {
-      delete memoryStorageFallback[key];
-      try { sessionStorage.removeItem(key); } catch (e) {}
-      try { localStorage.removeItem(key); } catch (e) {}
-    }
-
     // 10 小隊名稱與代表色
     const DEFAULT_TEAM_COLORS = [
       { id: 1,  colorName: "DoReMi",     hex: "#E63946", textHex: "#FFFFFF" },
@@ -597,51 +554,18 @@
       { id: 10, colorName: "酷洛米",     hex: "#4A4A4A", textHex: "#FFFFFF" }
     ];
 
-    // ★ 10 大關主關卡名稱與專屬登入代號定義 (僅限登入該關，不可跳關或切換)
+    // 10 大關主關卡名稱定義 (B01 ~ B10)
     const BOSS_STATIONS = [
-      { index: 1,  bossCode: "B01", loginPin: "0628",   name: "補給站" },
-      { index: 2,  bossCode: "B02", loginPin: "ABC123", name: "大家來找碴" },
-      { index: 3,  bossCode: "B03", loginPin: "0615",   name: "大藝術家" },
-      { index: 4,  bossCode: "B04", loginPin: "9897",   name: "動動ABC" },
-      { index: 5,  bossCode: "B05", loginPin: "2627",   name: "Emo不Emo" },
-      { index: 6,  bossCode: "B06", loginPin: "1123",   name: "明爭暗鬥" },
-      { index: 7,  bossCode: "B07", loginPin: "1453",   name: "平了又平" },
-      { index: 8,  bossCode: "B08", loginPin: "1718",   name: "數獨海戰棋" },
-      { index: 9,  bossCode: "B09", loginPin: "0312",   name: "默契大挑戰" },
-      { index: 10, bossCode: "B10", loginPin: "0207",   name: "八仙過海" }
-    ];
-
-    // ★ 10 隊隨隊小天使專屬登入代號定義
-    const ANGEL_TEAM_PINS = {
-      1:  "301198",
-      2:  "321555",
-      3:  "02120593",
-      4:  "1992041",
-      5:  "230905",
-      6:  "20261213",
-      7:  "103543",
-      8:  "0987654321",
-      9:  "482153",
-      10: "11081357"
-    };
-
-    // 內建預設 15 條提示結構（當外部 config.js 未載入時自動作為保底題庫）
-    const DEFAULT_FALLBACK_CLUES = [
-      { id: 1,  qId: 1, type: "boss",   hintText: "第一題提示 1：請找隨隊小天使進行 1A2B 猜密碼" },
-      { id: 2,  qId: 1, type: "boss",   hintText: "第一題提示 2：四個數字皆不重複" },
-      { id: 3,  qId: 1, type: "boss",   hintText: "第一題提示 3：密碼中奇數比偶數多" },
-      { id: 4,  qId: 1, type: "folder", hintText: "第一題提示 4（寶箱卡）：千位數與十位數相加為 11" },
-      { id: 5,  qId: 1, type: "angel",  hintText: "第一題提示 5（小天使卡）：個位數是最小的奇質數" },
-      { id: 6,  qId: 2, type: "boss",   hintText: "第二題提示 1：出自儒家四書之一" },
-      { id: 7,  qId: 2, type: "boss",   hintText: "第二題提示 2：句中包含「君子」二字" },
-      { id: 8,  qId: 2, type: "boss",   hintText: "第二題提示 3：強調莊重與威嚴的關係" },
-      { id: 9,  qId: 2, type: "folder", hintText: "第二題提示 4（寶箱卡）：後半句為「則不威」" },
-      { id: 10, qId: 2, type: "angel",  hintText: "第二題提示 5（小天使卡）：完整句子為「君子不重則不威」＋書名《論語》" },
-      { id: 11, qId: 3, type: "boss",   hintText: "第三題提示 1：位於歐洲的知名國家" },
-      { id: 12, qId: 3, type: "boss",   hintText: "第三題提示 2：國旗由藍、白、紅三色組成" },
-      { id: 13, qId: 3, type: "boss",   hintText: "第三題提示 3：首都擁有著名的鐵塔地標" },
-      { id: 14, qId: 3, type: "boss",   hintText: "第三題提示 4：以羅浮宮與塞納河聞名世界" },
-      { id: 15, qId: 3, type: "folder", hintText: "第三題提示 5（寶箱卡）：兩個字，簡稱「法」" }
+      { index: 1,  bossCode: "B01", name: "補給站" },
+      { index: 2,  bossCode: "B02", name: "大家來找碴" },
+      { index: 3,  bossCode: "B03", name: "大藝術家" },
+      { index: 4,  bossCode: "B04", name: "動動ABC" },
+      { index: 5,  bossCode: "B05", name: "Emo不Emo" },
+      { index: 6,  bossCode: "B06", name: "明爭暗鬥" },
+      { index: 7,  bossCode: "B07", name: "平了又平" },
+      { index: 8,  bossCode: "B08", name: "數獨海戰棋" },
+      { index: 9,  bossCode: "B09", name: "默契大挑戰" },
+      { index: 10, bossCode: "B10", name: "八仙過海" }
     ];
 
     // 偷點別隊雲端資料夾的 3 種隨機懲罰（固定 +30 秒）
@@ -689,16 +613,15 @@
       firebaseUrl: "https://gofighting-4d19f-default-rtdb.asia-southeast1.firebasedatabase.app",
       gameTitle: "關關難過關關過",
       teamCount: 10,
-      superPin: "7062",
-      masterPin: "7062",
-      masterPins: ["7062", "20040521", "19951004"],
-      switchPin: "7062",
+      superPin: "1123",
+      masterPin: "1123",
+      masterPins: ["1123", "20040521", "19951004"],
+      angelPin: "8888",
+      switchPin: "1123",
       teamColors: DEFAULT_TEAM_COLORS,
       bossStations: BOSS_STATIONS,
-      angelTeamPins: ANGEL_TEAM_PINS,
       bossFailPenaltySec: 60,
       folderPeekPenaltySec: 30,
-      clues: DEFAULT_FALLBACK_CLUES,
       questions: [
         { id: 1, title: "第一題：四位數終極密碼", prompt: "請輸入 4 位數密碼：", answer: "7943" },
         { id: 2, title: "第二題：經典句子重組",   prompt: "請輸入重組後的「完整句子＋經典名稱」（前後順序不拘）：", answer: "君子不重則不威論語" },
@@ -708,32 +631,28 @@
     };
 
     const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.CUSTOM_GAME_CONFIG || {});
-    CONFIG.bossStations = BOSS_STATIONS;
-    CONFIG.angelTeamPins = ANGEL_TEAM_PINS;
-    CONFIG.superPin = "7062";
-    CONFIG.masterPin = "7062";
-    CONFIG.masterPins = ["7062", "20040521", "19951004"];
-    CONFIG.switchPin = "7062";
-
     if (!CONFIG.firebaseUrl) {
       CONFIG.firebaseUrl = "https://gofighting-4d19f-default-rtdb.asia-southeast1.firebasedatabase.app";
     }
+    const SUPER_PIN = "1123";
+    const VALID_MASTER_PINS = ["1123", "20040521", "19951004", String(CONFIG.masterPin || "1123"), String(CONFIG.switchPin || "1123")];
 
-    // ★ 總關主與最高權限密碼（共 3 組：7062、20040521、19951004）
-    const SUPER_PINS = ["7062", "20040521", "19951004"];
     function isValidMasterOrAdminPin(pin) {
       const p = String(pin || "").trim();
-      return SUPER_PINS.includes(p);
+      if (!p) return false;
+      if (VALID_MASTER_PINS.includes(p)) return true;
+      if (Array.isArray(CONFIG.masterPins) && CONFIG.masterPins.map(String).includes(p)) return true;
+      return false;
     }
 
-    const headerTitleEl = document.getElementById('header-title');
-    if (headerTitleEl) headerTitleEl.textContent = CONFIG.gameTitle;
+    document.getElementById('header-title').textContent = CONFIG.gameTitle;
 
     const DEVICE_ID_KEY = "GOFIGHTING_TAB_DEVICE_ID";
-    let DEVICE_ID = safeGetStorage(DEVICE_ID_KEY);
+    let DEVICE_ID = sessionStorage.getItem(DEVICE_ID_KEY) || localStorage.getItem(DEVICE_ID_KEY);
     if (!DEVICE_ID) {
       DEVICE_ID = "dev_" + Math.random().toString(36).substring(2, 10) + "_" + Date.now().toString(36);
-      safeSetStorage(DEVICE_ID_KEY, DEVICE_ID);
+      sessionStorage.setItem(DEVICE_ID_KEY, DEVICE_ID);
+      localStorage.setItem(DEVICE_ID_KEY, DEVICE_ID);
     }
 
     function getTeamColorObj(teamId) {
@@ -753,20 +672,14 @@
 
     function getCluesForTeam(teamId) {
       let rawList = [];
-      if (CONFIG.teamClues && Array.isArray(CONFIG.teamClues[teamId]) && CONFIG.teamClues[teamId].length > 0) {
-        rawList = CONFIG.teamClues[teamId];
-      } else if (CONFIG.teamClues && Array.isArray(CONFIG.teamClues[1]) && CONFIG.teamClues[1].length > 0) {
-        rawList = CONFIG.teamClues[1];
-      } else if (Array.isArray(CONFIG.clues) && CONFIG.clues.length > 0) {
-        rawList = CONFIG.clues;
-      } else {
-        rawList = DEFAULT_FALLBACK_CLUES;
-      }
+      if (CONFIG.teamClues && CONFIG.teamClues[teamId]) rawList = CONFIG.teamClues[teamId];
+      else if (CONFIG.teamClues && CONFIG.teamClues[1]) rawList = CONFIG.teamClues[1];
+      else rawList = CONFIG.clues || [];
 
       let bossCounter = 0;
       let folderCounter = 0;
       let angelCounter = 0;
-      const stations = BOSS_STATIONS;
+      const stations = CONFIG.bossStations || BOSS_STATIONS;
       return rawList.map(c => {
         const copy = Object.assign({}, c);
         if (copy.type === "boss") {
@@ -790,18 +703,6 @@
       });
     }
 
-    const TEAM_1A2B_SECRETS = {
-      1: "7943", 2: "2318", 3: "3942", 4: "8372",
-      5: "5721", 6: "4873", 7: "9580", 8: "6478",
-      9: "7245", 10: "5243"
-    };
-
-    function getTeam1A2BSecret(teamId) {
-      const angelKey = `A${String(teamId).padStart(2, "0")}`;
-      const fromConfig = CONFIG.angelCodes && CONFIG.angelCodes[angelKey] && CONFIG.angelCodes[angelKey].secret1A2B;
-      return String(fromConfig || TEAM_1A2B_SECRETS[teamId] || CONFIG.default1A2B);
-    }
-
     function isTeamAnswerCorrect(teamId, qId, userAns) {
       const clean = (str) => String(str || "").replace(/[\s,，。、！!？?「」『』《》〈〉()（）:：；;\/\\\-—_]/g, "").toUpperCase();
       const cleanedUser = clean(userAns);
@@ -812,9 +713,6 @@
         if (qObj && Array.isArray(qObj.answers)) {
           return qObj.answers.some(ans => clean(ans) === cleanedUser);
         }
-      }
-      if (qId === 1) {
-        return clean(getTeam1A2BSecret(teamId)) === cleanedUser;
       }
       const fallbackQ = CONFIG.questions.find(q => q.id === qId);
       return fallbackQ && clean(fallbackQ.answer) === cleanedUser;
@@ -829,14 +727,6 @@
     let activeCardFloatingClueId = null;
     let showHaveAnswerFloating = false;
     let isHandlingQrScan = false;
-    let lastBossRenderKey = "";
-
-    function fetchWithTimeout(url, options = {}, timeoutMs = 2500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, Object.assign({}, options, { signal: controller.signal }))
-        .finally(() => clearTimeout(timer));
-    }
 
     function toggleMasterTeamDetail(teamId) {
       expandedMasterTeams[teamId] = !expandedMasterTeams[teamId];
@@ -844,7 +734,11 @@
     }
 
     function toggleBossFloatingBox(bossIdx) {
-      activeBossFloatingIndex = (activeBossFloatingIndex === bossIdx) ? null : bossIdx;
+      if (activeBossFloatingIndex === bossIdx) {
+        activeBossFloatingIndex = null;
+      } else {
+        activeBossFloatingIndex = bossIdx;
+      }
       renderTeamView();
     }
 
@@ -854,7 +748,11 @@
     }
 
     function toggleCardFloatingBox(clueId) {
-      activeCardFloatingClueId = (activeCardFloatingClueId === clueId) ? null : clueId;
+      if (activeCardFloatingClueId === clueId) {
+        activeCardFloatingClueId = null;
+      } else {
+        activeCardFloatingClueId = clueId;
+      }
       renderTeamView();
     }
 
@@ -864,7 +762,7 @@
     }
 
     function toggleHaveAnswerFloatingBox() {
-      const team = STATE.teams[currentSession && currentSession.teamId];
+      const team = STATE.teams[currentSession.teamId];
       if (team && team.stopTime && team.stopTime > 0) {
         const panel = document.getElementById("team-final-answer-panel");
         if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -906,11 +804,21 @@
 
     function createInitialState() {
       const now = Date.now();
+      const maxCount = CONFIG.teamCount || 10;
       const teams = {};
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= maxCount; i++) {
         teams[i] = createSingleTeamObj(i);
       }
-      return { updatedAt: now, resetEpoch: now, finishCounter: 0, kahootStage: 1, teams };
+      return { updatedAt: now, activeTeamCount: maxCount, finishCounter: 0, kahootStage: 1, teams };
+    }
+
+    // ★ 取得目前全場啟用的隊伍數量（支援總關主即時切換 8 / 9 / 10 隊）
+    function getActiveTeamCount() {
+      const maxCount = CONFIG.teamCount || 10;
+      if (STATE && typeof STATE.activeTeamCount === "number" && STATE.activeTeamCount >= 1 && STATE.activeTeamCount <= maxCount) {
+        return STATE.activeTeamCount;
+      }
+      return maxCount;
     }
 
     function getValidUnlockedClues(team) {
@@ -920,7 +828,8 @@
 
     function getValidTeamsArray() {
       const arr = [];
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      const activeCount = getActiveTeamCount();
+      for (let i = 1; i <= activeCount; i++) {
         if (STATE && STATE.teams && STATE.teams[i]) {
           arr.push(STATE.teams[i]);
         }
@@ -930,9 +839,12 @@
 
     function ensureTeamsStructure(st) {
       if (!st || !st.teams) return createInitialState();
-      if (typeof st.resetEpoch !== "number") st.resetEpoch = 0;
+      const maxCount = CONFIG.teamCount || 10;
+      if (typeof st.activeTeamCount !== "number" || st.activeTeamCount < 1 || st.activeTeamCount > maxCount) {
+        st.activeTeamCount = maxCount;
+      }
       const cleanTeams = {};
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= maxCount; i++) {
         const cObj = getTeamColorObj(i);
         const rawTeam = st.teams[i];
         if (!rawTeam || typeof rawTeam !== "object") {
@@ -959,30 +871,21 @@
       return st;
     }
 
+    let STATE = loadState();
+    let currentSession = JSON.parse(sessionStorage.getItem(LOCKED_ROLE_KEY) || localStorage.getItem(LOCKED_ROLE_KEY) || "null");
+    let lastSeenEventTs = Date.now();
+    let pausePollingUntil = 0;
+    let html5QrScanner = null;
+
     function loadState() {
       try {
-        const raw = safeGetStorage(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
         return ensureTeamsStructure(JSON.parse(raw));
       } catch (e) {
         return createInitialState();
       }
     }
-
-    function loadSavedSession() {
-      try {
-        const raw = safeGetStorage(LOCKED_ROLE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    let STATE = loadState();
-    let currentSession = loadSavedSession();
-    let lastSeenEventTs = Date.now();
-    let pausePollingUntil = 0;
-    let html5QrScanner = null;
 
     async function saveTeamPatch(teamId, partialData) {
       pausePollingUntil = Date.now() + 2500;
@@ -991,18 +894,18 @@
       }
       Object.assign(STATE.teams[teamId], partialData);
       STATE.updatedAt = Date.now();
-      safeSetStorage(STORAGE_KEY, JSON.stringify(STATE));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
       renderCurrentView();
       renderLobbyTeamButtons();
 
       if (firebaseUrl) {
         try {
-          await fetchWithTimeout(`${firebaseUrl}/gameState/teams/${teamId}.json`, {
+          await fetch(`${firebaseUrl}/gameState/teams/${teamId}.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(partialData)
           });
-          await fetchWithTimeout(`${firebaseUrl}/gameState.json`, {
+          await fetch(`${firebaseUrl}/gameState.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ updatedAt: STATE.updatedAt })
@@ -1015,13 +918,13 @@
       pausePollingUntil = Date.now() + 3000;
       STATE.updatedAt = Date.now();
       const jsonStr = JSON.stringify(STATE);
-      safeSetStorage(STORAGE_KEY, jsonStr);
+      localStorage.setItem(STORAGE_KEY, jsonStr);
       renderCurrentView();
       renderLobbyTeamButtons();
 
       if (firebaseUrl) {
         try {
-          await fetchWithTimeout(`${firebaseUrl}/gameState.json`, {
+          await fetch(`${firebaseUrl}/gameState.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: jsonStr
@@ -1033,23 +936,18 @@
     async function pollCloudState() {
       if (!firebaseUrl || Date.now() < pausePollingUntil) return;
       try {
-        const res = await fetchWithTimeout(`${firebaseUrl}/gameState.json?t=${Date.now()}`, {}, 2500);
+        const res = await fetch(`${firebaseUrl}/gameState.json?t=${Date.now()}`);
         const remote = await res.json();
         if (remote && remote.teams) {
           STATE = ensureTeamsStructure(remote);
-          safeSetStorage(STORAGE_KEY, JSON.stringify(STATE));
-
-          // ★ 若總關主按下「徹底重置全場」，同步強制登出所有小隊、關主與小天使手機
-          if (currentSession && currentSession.role !== "master" && !currentSession.isSuperAdmin) {
-            const localEpoch = currentSession.resetEpoch || 0;
-            const remoteEpoch = STATE.resetEpoch || 0;
-            if (remoteEpoch > localEpoch) {
-              forceReturnToLobby("總關主已徹底重置全場，所有手機綁定已解除，請重新選擇身分登入！");
-              return;
-            }
-          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
 
           if (currentSession && currentSession.role === "team") {
+            const activeCount = getActiveTeamCount();
+            if (Number(currentSession.teamId) > activeCount) {
+              forceReturnToLobby(`總關主已將本場隊伍數調整為 ${activeCount} 隊，請重新確認所屬小隊！`);
+              return;
+            }
             const myTeam = STATE.teams[currentSession.teamId];
             if (myTeam && myTeam.lockedByDevice && myTeam.lockedByDevice !== "" && myTeam.lockedByDevice !== DEVICE_ID) {
               forceReturnToLobby("此小隊已被其他手機接管或由總關主重設！");
@@ -1076,14 +974,14 @@
       const grid = document.getElementById("lobby-team-grid");
       if (!grid) return;
       grid.innerHTML = "";
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      const activeCount = getActiveTeamCount();
+      for (let i = 1; i <= activeCount; i++) {
         const cObj = getTeamColorObj(i);
         const t = STATE.teams[i];
         const isLockedByOther = t && t.lockedByDevice && t.lockedByDevice !== "" && t.lockedByDevice !== DEVICE_ID;
         const isLockedByMe = t && t.lockedByDevice === DEVICE_ID;
 
         const btn = document.createElement("button");
-        btn.type = "button";
         if (isLockedByOther) {
           btn.disabled = true;
           btn.className = "opacity-50 cursor-not-allowed border-2 border-slate-200 bg-slate-100 text-slate-400 rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-0.5";
@@ -1093,7 +991,7 @@
             <span class="text-[10px] font-bold text-rose-500">已綁定其他手機</span>
           `;
         } else {
-          btn.className = "active:scale-95 border-2 border-black/10 rounded-2xl py-3 px-2 transition shadow flex flex-col items-center justify-center gap-0.5 cursor-pointer";
+          btn.className = "active:scale-95 border-2 border-black/10 rounded-2xl py-3 px-2 transition shadow flex flex-col items-center justify-center gap-0.5";
           btn.style.backgroundColor = cObj.hex;
           btn.style.color = cObj.textHex;
           btn.innerHTML = `
@@ -1103,6 +1001,24 @@
           btn.onclick = () => attemptClaimTeam(i);
         }
         grid.appendChild(btn);
+      }
+    }
+
+    function renderAngelSelectOptions() {
+      const angelSelect = document.getElementById("select-angel-team");
+      if (!angelSelect) return;
+      const prevVal = angelSelect.value;
+      const activeCount = getActiveTeamCount();
+      angelSelect.innerHTML = `<option value="">-- 請選擇你負責的小隊 --</option>`;
+      for (let i = 1; i <= activeCount; i++) {
+        const cObj = getTeamColorObj(i);
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${cObj.colorName} (第 ${i} 小隊)`;
+        angelSelect.appendChild(opt);
+      }
+      if (prevVal && Number(prevVal) <= activeCount) {
+        angelSelect.value = prevVal;
       }
     }
 
@@ -1124,20 +1040,9 @@
 
     function initLobby() {
       renderLobbyTeamButtons();
+      renderAngelSelectOptions();
 
-      const angelSelect = document.getElementById("select-angel-team");
-      if (angelSelect) {
-        angelSelect.innerHTML = `<option value="">-- 請選擇你負責的小隊 --</option>`;
-        for (let i = 1; i <= CONFIG.teamCount; i++) {
-          const cObj = getTeamColorObj(i);
-          const opt = document.createElement("option");
-          opt.value = i;
-          opt.textContent = `第 ${i} 隊 — ${cObj.colorName}`;
-          angelSelect.appendChild(opt);
-        }
-      }
-
-      if (currentSession && currentSession.role) {
+      if (currentSession) {
         applySessionRole();
       }
       pollCloudState();
@@ -1150,33 +1055,31 @@
       }
     }
 
-    function openLoginPanel(type) {
+    async function openLoginPanel(type) {
+      if (type === "team") {
+        await pollCloudState();
+        renderLobbyTeamButtons();
+      } else if (type === "angel") {
+        await pollCloudState();
+        renderAngelSelectOptions();
+      }
       ["team", "boss", "angel", "master", "logout", "reset"].forEach(t => {
         const el = document.getElementById(`login-panel-${t}`);
         if (el) el.classList.add("hidden");
       });
-
-      const backdrop = document.getElementById("login-modal-backdrop");
-      const targetPanel = document.getElementById(`login-panel-${type}`);
-      if (backdrop) backdrop.classList.remove("hidden");
-      if (targetPanel) targetPanel.classList.remove("hidden");
-
-      if (type === "team") {
-        renderLobbyTeamButtons();
-        pollCloudState().then(() => renderLobbyTeamButtons());
-      }
+      document.getElementById("login-modal-backdrop").classList.remove("hidden");
+      document.getElementById(`login-panel-${type}`).classList.remove("hidden");
 
       setTimeout(() => {
-        if (type === "boss") document.getElementById("input-boss-code")?.focus();
-        if (type === "angel") document.getElementById("input-angel-code")?.focus();
-        if (type === "master") document.getElementById("input-master-pin")?.focus();
-        if (type === "logout") document.getElementById("input-logout-pin")?.focus();
-      }, 80);
+        if (type === "boss") document.getElementById("input-boss-code").focus();
+        if (type === "angel") document.getElementById("input-angel-code").focus();
+        if (type === "master") document.getElementById("input-master-pin").focus();
+        if (type === "logout") document.getElementById("input-logout-pin").focus();
+      }, 100);
     }
 
     function closeLoginPanels() {
-      const backdrop = document.getElementById("login-modal-backdrop");
-      if (backdrop) backdrop.classList.add("hidden");
+      document.getElementById("login-modal-backdrop").classList.add("hidden");
       ["team", "boss", "angel", "master", "logout", "reset"].forEach(t => {
         const el = document.getElementById(`login-panel-${t}`);
         if (el) el.classList.add("hidden");
@@ -1188,9 +1091,9 @@
     }
 
     function saveRoleSession(sess) {
-      sess.resetEpoch = STATE.resetEpoch || 0;
       currentSession = sess;
-      safeSetStorage(LOCKED_ROLE_KEY, JSON.stringify(sess));
+      sessionStorage.setItem(LOCKED_ROLE_KEY, JSON.stringify(sess));
+      localStorage.setItem(LOCKED_ROLE_KEY, JSON.stringify(sess));
     }
 
     function loginAsTeam(teamId) {
@@ -1203,43 +1106,31 @@
       applySessionRole();
     }
 
-    // ★ 關主登入：僅限使用各關指定專屬代號登入該關，不可跳關或切換（3 組總關主密碼除外）
     function loginAsBoss() {
-      const inputEl = document.getElementById("input-boss-code");
-      const rawInput = (inputEl ? inputEl.value : "").trim();
+      let rawInput = document.getElementById("input-boss-code").value.trim();
       if (!rawInput) {
         alert("請輸入關主代號！");
         return;
       }
-      const code = rawInput.toUpperCase();
+      let code = rawInput.toUpperCase();
+      const isSuper = isValidMasterOrAdminPin(code);
+      if (isSuper) code = "B01";
 
-      if (isValidMasterOrAdminPin(code)) {
-        if (inputEl) inputEl.value = "";
-        closeLoginPanels();
-        lastBossRenderKey = "";
-        saveRoleSession({ role: "boss", bossCode: "B01", isSuperAdmin: true });
-        applySessionRole();
-        return;
-      }
-
-      const matchedStation = BOSS_STATIONS.find(
-        s => String(s.loginPin).toUpperCase() === code
+      const stations = CONFIG.bossStations || BOSS_STATIONS;
+      const matchedStation = stations.find(
+        s => s.bossCode.toUpperCase() === code || s.name === rawInput
       );
 
       if (!matchedStation) {
-        alert("關主代號錯誤！請輸入正確的本關專屬代號。");
+        alert("關主代號錯誤！請輸入 B01 ~ B10 或關卡名稱");
         return;
       }
-
-      if (inputEl) inputEl.value = "";
       closeLoginPanels();
-      lastBossRenderKey = "";
-      saveRoleSession({ role: "boss", bossCode: matchedStation.bossCode, isSuperAdmin: false });
+      saveRoleSession({ role: "boss", bossCode: matchedStation.bossCode, isSuperAdmin: isSuper });
       applySessionRole();
     }
 
-    // ★ 小天使登入：第一隊~第十隊嚴格對應專屬代號，不可跨隊（3 組總關主密碼除外）
-        function loginAsAngel() {
+    function loginAsAngel() {
       let teamId = parseInt(document.getElementById("select-angel-team").value, 10);
       const code = document.getElementById("input-angel-code").value.trim().toUpperCase();
       const isSuper = isValidMasterOrAdminPin(code);
@@ -1282,36 +1173,28 @@
       applySessionRole();
     }
 
-
-    // ★ 總關主登入：支援 7062、20040521、19951004 三組最高權限密碼
     function loginAsMaster() {
-      const inputEl = document.getElementById("input-master-pin");
-      const pin = (inputEl ? inputEl.value : "").trim();
+      const pin = document.getElementById("input-master-pin").value.trim();
       if (!isValidMasterOrAdminPin(pin)) {
-        alert("總關主最高權限密碼錯誤！");
+        alert("密碼錯誤！");
         return;
       }
-      if (inputEl) inputEl.value = "";
       closeLoginPanels();
       saveRoleSession({ role: "master", isSuperAdmin: true });
       applySessionRole();
     }
 
     function superSwitchToBoss(bossCode) {
-      if (!currentSession || (!currentSession.isSuperAdmin && currentSession.role !== "master")) return;
-      lastBossRenderKey = "";
       saveRoleSession({ role: "boss", bossCode, isSuperAdmin: true });
       applySessionRole();
     }
 
     function superSwitchToAngel(teamId) {
-      if (!currentSession || (!currentSession.isSuperAdmin && currentSession.role !== "master")) return;
       saveRoleSession({ role: "angel", teamId, isSuperAdmin: true });
       applySessionRole();
     }
 
     function superJumpToMaster() {
-      if (!currentSession || (!currentSession.isSuperAdmin && currentSession.role !== "master")) return;
       saveRoleSession({ role: "master", isSuperAdmin: true });
       applySessionRole();
     }
@@ -1320,7 +1203,7 @@
       const box = document.getElementById("super-admin-switcher");
       if (!box) return;
 
-      const isMasterOrSuper = currentSession && (currentSession.role === "master" || currentSession.isSuperAdmin === true);
+      const isMasterOrSuper = currentSession && (currentSession.role === "master" || currentSession.isSuperAdmin);
       if (!isMasterOrSuper || (currentSession.role !== "master" && currentSession.role !== "boss" && currentSession.role !== "angel")) {
         box.classList.add("hidden");
         return;
@@ -1338,30 +1221,29 @@
         }
       }
 
-      const stations = BOSS_STATIONS;
+      const stations = CONFIG.bossStations || BOSS_STATIONS;
       const bossGrid = document.getElementById("super-boss-switch-grid");
       bossGrid.innerHTML = "";
       stations.forEach(st => {
         const isCurrent = currentSession.role === "boss" && currentSession.bossCode === st.bossCode;
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = `py-2 px-1 rounded-xl font-black text-[11px] border transition truncate ${
           isCurrent
             ? "bg-rose-600 border-rose-700 text-white shadow scale-105"
             : "bg-white border-rose-200 text-rose-700 hover:bg-rose-50"
         }`;
-        btn.textContent = `${st.index}.${st.name}`;
+        btn.textContent = `${st.bossCode} ${st.name}`;
         btn.onclick = () => superSwitchToBoss(st.bossCode);
         bossGrid.appendChild(btn);
       });
 
+      const activeCount = getActiveTeamCount();
       const angelGrid = document.getElementById("super-angel-switch-grid");
       angelGrid.innerHTML = "";
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= activeCount; i++) {
         const cObj = getTeamColorObj(i);
         const isCurrent = currentSession.role === "angel" && Number(currentSession.teamId) === i;
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = `py-2 px-1 rounded-xl font-black text-[11px] border transition truncate ${
           isCurrent
             ? "bg-emerald-600 border-emerald-700 text-white shadow scale-105"
@@ -1376,33 +1258,32 @@
     function forceReturnToLobby(msg) {
       if (msg) alert(msg);
       stopCameraScanner();
-      safeRemoveStorage(LOCKED_ROLE_KEY);
+      sessionStorage.removeItem(LOCKED_ROLE_KEY);
+      localStorage.removeItem(LOCKED_ROLE_KEY);
       currentSession = null;
-      lastBossRenderKey = "";
       ["view-team", "view-boss", "view-angel", "view-master"].forEach(id => {
-        document.getElementById(id)?.classList.add("hidden");
+        document.getElementById(id).classList.add("hidden");
       });
-      document.getElementById("super-admin-switcher")?.classList.add("hidden");
-      document.getElementById("role-status-bar")?.classList.add("hidden");
-      document.getElementById("view-lobby")?.classList.remove("hidden");
+      document.getElementById("super-admin-switcher").classList.add("hidden");
+      document.getElementById("role-status-bar").classList.add("hidden");
+      document.getElementById("view-lobby").classList.remove("hidden");
       closeLoginPanels();
       renderLobbyTeamButtons();
     }
 
     function openLogoutModal() {
-      if (currentSession && (currentSession.role === "master" || currentSession.isSuperAdmin === true)) {
+      if (currentSession && (currentSession.role === "master" || currentSession.isSuperAdmin)) {
         forceReturnToLobby();
         return;
       }
-      const pinInput = document.getElementById("input-logout-pin");
-      if (pinInput) pinInput.value = "";
+      document.getElementById("input-logout-pin").value = "";
       openLoginPanel("logout");
     }
 
     async function confirmLogoutWithPin() {
       const cleanPin = document.getElementById("input-logout-pin").value.trim();
       if (!isValidMasterOrAdminPin(cleanPin)) {
-        alert("最高權限解鎖密碼錯誤！本關／本隊身分已鎖定，無法自行切換。");
+        alert("解鎖密碼錯誤！身分已鎖定無法切換。");
         return;
       }
       if (currentSession && currentSession.role === "team") {
@@ -1415,34 +1296,33 @@
     }
 
     function applySessionRole() {
-      document.getElementById("view-lobby")?.classList.add("hidden");
+      document.getElementById("view-lobby").classList.add("hidden");
       ["view-team", "view-boss", "view-angel", "view-master"].forEach(id => {
-        document.getElementById(id)?.classList.add("hidden");
+        document.getElementById(id).classList.add("hidden");
       });
 
       const statusBar = document.getElementById("role-status-bar");
       const badge = document.getElementById("current-role-badge");
-      if (statusBar) {
-        statusBar.classList.remove("hidden");
-        statusBar.classList.add("flex");
-      }
+      statusBar.classList.remove("hidden");
+      statusBar.classList.add("flex");
 
       if (currentSession.role === "team") {
         const cObj = getTeamColorObj(currentSession.teamId);
-        if (badge) badge.textContent = `${cObj.colorName} (第 ${currentSession.teamId} 小隊)`;
-        document.getElementById("view-team")?.classList.remove("hidden");
+        badge.textContent = `${cObj.colorName} (第 ${currentSession.teamId} 小隊)`;
+        document.getElementById("view-team").classList.remove("hidden");
       } else if (currentSession.role === "boss") {
-        const st = BOSS_STATIONS.find(s => s.bossCode === currentSession.bossCode);
-        if (badge) badge.textContent = st ? `關主：${st.name}` : `關主`;
-        document.getElementById("view-boss")?.classList.remove("hidden");
+        const stations = CONFIG.bossStations || BOSS_STATIONS;
+        const st = stations.find(s => s.bossCode === currentSession.bossCode);
+        badge.textContent = st ? `關主 ${st.bossCode} (${st.name})` : `關主 ${currentSession.bossCode}`;
+        document.getElementById("view-boss").classList.remove("hidden");
       } else if (currentSession.role === "angel") {
         const cObj = getTeamColorObj(currentSession.teamId);
-        if (badge) badge.textContent = `第 ${currentSession.teamId} 隊小天使 (${cObj.colorName})`;
-        document.getElementById("view-angel")?.classList.remove("hidden");
+        badge.textContent = `${cObj.colorName} 小天使`;
+        document.getElementById("view-angel").classList.remove("hidden");
       } else if (currentSession.role === "master") {
         currentSession.isSuperAdmin = true;
-        if (badge) badge.textContent = `總關主`;
-        document.getElementById("view-master")?.classList.remove("hidden");
+        badge.textContent = `總關主`;
+        document.getElementById("view-master").classList.remove("hidden");
       }
       renderSuperAdminSwitcher();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1466,35 +1346,14 @@
       return Math.max(0, rawSec + (team.penaltySec || 0));
     }
 
-    // ★ 新增：總關主與小天使共用的「違規扣分 (+10秒)」函式，同步彈窗通知小隊
-    async function addTeamPenalty10Sec(teamId, operatorLabel) {
-      const team = STATE.teams[teamId];
-      if (!team) return;
-      const cObj = getTeamColorObj(teamId);
-      if (!confirm(`確定要對【第 ${teamId} 小隊（${cObj.colorName}）】執行違規扣分（時間 +10 秒）嗎？\n\n按下確定後，小隊手機畫面將同步跳出扣分通知！`)) {
-        return;
-      }
-      const newPenalty = (team.penaltySec || 0) + 10;
-      await saveTeamPatch(teamId, {
-        penaltySec: newPenalty,
-        lastEvent: {
-          ts: Date.now(),
-          type: "fail",
-          title: "⚠️ 違規扣分！(+10秒)",
-          message: `由【${operatorLabel}】判定違規加時 10 秒！\n目前累計獎懲：${newPenalty >= 0 ? "+" + newPenalty : newPenalty} 秒`,
-          hint: ""
-        }
-      });
-      alert(`已完成扣分！已對【第 ${teamId} 小隊（${cObj.colorName}）】增加 10 秒懲罰時間，並同步顯示於小隊畫面。`);
-    }
-
     async function stopPhoneLifelineCountdown(teamId) {
       await saveTeamPatch(teamId, { lifelinePhoneUntil: 0 });
       updateLiveTimers();
     }
 
     async function stopAllPhoneLifelines() {
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      const maxCount = CONFIG.teamCount || 10;
+      for (let i = 1; i <= maxCount; i++) {
         if (STATE.teams[i] && STATE.teams[i].lifelinePhoneUntil > Date.now()) {
           await saveTeamPatch(i, { lifelinePhoneUntil: 0 });
         }
@@ -1520,9 +1379,10 @@
           box.classList.add("hidden");
         }
       } else if (currentSession.role === "master") {
+        const activeCount = getActiveTeamCount();
         let activePhoneTeam = null;
         let activePhoneRemain = 0;
-        for (let i = 1; i <= CONFIG.teamCount; i++) {
+        for (let i = 1; i <= activeCount; i++) {
           const t = STATE.teams[i];
           if (!t) continue;
           const el = document.getElementById(`master-team-time-${i}`);
@@ -1631,48 +1491,14 @@
         }
       }
 
-      // ★ 渲染小隊端「1A2B 終極密碼紀錄」同步列表
-      const guesses = (team.angelGuesses || []).filter(g => g && g.guess !== "----");
-      const countBadge = document.getElementById("team-1a2b-count-badge");
-      if (countBadge) countBadge.textContent = `已猜 ${guesses.length} 次`;
-
-      const team1A2BList = document.getElementById("team-1a2b-history-list");
-      if (team1A2BList) {
-        if (guesses.length === 0) {
-          team1A2BList.innerHTML = `<p class="text-xs text-slate-400 font-bold">向隨隊小天使猜 4 位數密碼後，幾 A 幾 B 紀錄會自動顯示在這裡！</p>`;
-        } else {
-          team1A2BList.innerHTML = guesses.map((g, idx) => {
-            const roundNum = guesses.length - idx;
-            const isLatest = idx === 0;
-            const isWin = g.result === "4A0B";
-            return `
-              <div class="flex items-center justify-between px-3.5 py-2 rounded-xl border ${
-                isWin
-                  ? "bg-amber-50 border-amber-400"
-                  : isLatest
-                    ? "bg-emerald-50 border-emerald-400"
-                    : "bg-slate-50 border-slate-200"
-              }">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${
-                    isLatest ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"
-                  }">第 ${roundNum} 次</span>
-                  <span class="font-mono font-black text-base text-slate-800 tracking-widest">${g.guess}</span>
-                </div>
-                <span class="font-mono font-black text-base ${isWin ? "text-rose-600" : "text-emerald-700"}">${g.result}</span>
-              </div>
-            `;
-          }).join("");
-        }
-      }
-
+      // 渲染「十個關主挑戰區」按鈕 (⚔️01 ~ ⚔️10) 與浮動文字框
       const bossClues = myClues.filter(c => c.type === "boss");
       const passedBossCount = bossClues.filter(c => unlockedIds.includes(c.id)).length;
       document.getElementById("team-boss-progress").textContent = `已過 ${passedBossCount} / 10 關`;
 
       const bossGrid = document.getElementById("team-boss-grid");
       bossGrid.innerHTML = "";
-      const stations = BOSS_STATIONS;
+      const stations = CONFIG.bossStations || BOSS_STATIONS;
       stations.forEach((st, idx) => {
         const bIdx = idx + 1;
         const correspondingClue = bossClues[idx];
@@ -1680,7 +1506,6 @@
         const isSelected = activeBossFloatingIndex === bIdx;
 
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = `py-2.5 rounded-2xl font-black text-xs border-2 transition shadow-sm ${
           isSelected
             ? "bg-rose-600 border-rose-700 text-white scale-105 shadow-md"
@@ -1710,6 +1535,7 @@
         floatBox.classList.add("hidden");
       }
 
+      // 渲染「📦 寶箱卡 (1)~(3)」與「👼 小天使卡 (1)~(2)」按鈕
       const folderClues = myClues.filter(c => c.type === "folder");
       const angelClues = myClues.filter(c => c.type === "angel");
       const nonBossClues = [...folderClues, ...angelClues];
@@ -1726,7 +1552,6 @@
           : `小天使卡 (${item.angelOrderIndex})`;
 
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = `py-2.5 px-2 rounded-2xl font-black text-xs border-2 transition shadow-sm ${
           isCurrentFloating
             ? (isFolder ? "bg-blue-600 border-blue-700 text-white scale-105 shadow-md" : "bg-emerald-600 border-emerald-700 text-white scale-105 shadow-md")
@@ -1818,11 +1643,12 @@
 
     function renderFolderInteraction(container, clue, team) {
       const myColorObj = getTeamColorObj(team.id);
+      const activeCount = getActiveTeamCount();
       let foldersHtml = "";
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= activeCount; i++) {
         const cObj = getTeamColorObj(i);
         foldersHtml += `
-          <button type="button" onclick="clickCloudFolder(${clue.id}, ${i})" style="background-color: ${cObj.hex}; color: ${cObj.textHex};" class="border-2 border-black/15 rounded-2xl p-3 flex flex-col items-center justify-center gap-0.5 shadow active:scale-95 transition">
+          <button onclick="clickCloudFolder(${clue.id}, ${i})" style="background-color: ${cObj.hex}; color: ${cObj.textHex};" class="border-2 border-black/15 rounded-2xl p-3 flex flex-col items-center justify-center gap-0.5 shadow active:scale-95 transition">
             <i class="fa-solid fa-box-open text-2xl mb-0.5"></i>
             <span class="text-[11px] font-bold opacity-90">第 ${i} 小隊</span>
             <span class="text-sm font-black tracking-wide">${cObj.colorName}</span>
@@ -1832,7 +1658,7 @@
       container.innerHTML = `
         <div class="flex items-center justify-between">
           <span class="bg-blue-100 text-blue-700 text-xs font-black px-3 py-1 rounded-full">🔑 已找到寶箱鑰匙！開啟寶箱卡 (${clue.folderOrderIndex || ""})</span>
-          <button type="button" onclick="clearActiveClue()" class="text-xs font-bold text-slate-400 hover:text-slate-600">收起</button>
+          <button onclick="clearActiveClue()" class="text-xs font-bold text-slate-400 hover:text-slate-600">收起</button>
         </div>
         <p class="text-xs text-rose-600 font-black bg-rose-50 p-2.5 rounded-xl border border-rose-200">⚠️ 你們是【${myColorObj.colorName}（第 ${team.id} 小隊）】，請點選自己的寶箱資料夾！點錯別隊將受罰！</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">${foldersHtml}</div>
@@ -1896,7 +1722,7 @@
               <input id="final-ans-${idx}" type="text" placeholder="請輸入答案" class="w-full min-w-0 bg-white border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-black text-sm">
             </div>
           `).join("")}
-          <button type="button" onclick="submitFinalAnswers()" class="w-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-xl text-base shadow-md transition">
+          <button onclick="submitFinalAnswers()" class="w-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-xl text-base shadow-md transition">
             🚀 確認送出最終答案
           </button>
         </div>
@@ -1987,12 +1813,22 @@
       }
 
       if (qrAction.qrType === "blank") {
-        showFullscreenAlert("bonus", "💨 哎呀！是空包彈", "請繼續尋找其他 QR Code 喔！", qrAction.text);
+        showFullscreenAlert(
+          "bonus",
+          "💨 哎呀！是空包彈",
+          "請繼續尋找其他 QR Code 喔！",
+          qrAction.text
+        );
         return;
       }
 
       if (qrAction.qrType === "surprise") {
-        showFullscreenAlert("bonus", "🎁 觸發驚喜包任務！", "請全隊立刻完成下方驚喜包指定動作才可繼續前進：", qrAction.text);
+        showFullscreenAlert(
+          "bonus",
+          "🎁 觸發驚喜包任務！",
+          "請全隊立刻完成下方驚喜包指定動作才可繼續前進：",
+          qrAction.text
+        );
         return;
       }
     }
@@ -2001,7 +1837,6 @@
       await saveTeamPatch(currentSession.teamId, { activeClueId: 0 });
     }
 
-    // ★ 相機掃描強化（針對 iPhone / iOS Safari 對焦與條碼辨識優化）
     function toggleCameraScanner() {
       const container = document.getElementById("qr-reader-container");
       if (!container.classList.contains("hidden")) {
@@ -2011,50 +1846,17 @@
       container.classList.remove("hidden");
       document.getElementById("btn-camera-toggle").innerHTML = `<i class="fa-solid fa-xmark text-xl"></i>關閉相機`;
 
-      html5QrScanner = new Html5Qrcode("qr-reader", {
-        experimentalFeatures: { useBarCodeDetectorIfSupported: true },
-        verbose: false
-      });
-
-      const qrBoxFunc = (viewfinderWidth, viewfinderHeight) => {
-        const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
-        const boxSize = Math.max(220, Math.floor(minEdge * 0.75));
-        return { width: boxSize, height: boxSize };
-      };
-
-      const hdConfig = {
-        fps: 15,
-        qrbox: qrBoxFunc,
-        aspectRatio: 1.0,
-        videoConstraints: {
-          facingMode: "environment",
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-          advanced: [{ focusMode: "continuous" }]
-        }
-      };
-
+      html5QrScanner = new Html5Qrcode("qr-reader");
       html5QrScanner.start(
         { facingMode: "environment" },
-        hdConfig,
+        { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
           triggerClueByCode(decodedText);
         },
         () => {}
       ).catch(() => {
-        // 若部分舊版 iOS 不支援 HD videoConstraints，自動降級為相容模式啟動
-        if (!html5QrScanner) return;
-        html5QrScanner.start(
-          { facingMode: "environment" },
-          { fps: 12, qrbox: qrBoxFunc },
-          (decodedText) => {
-            triggerClueByCode(decodedText);
-          },
-          () => {}
-        ).catch(() => {
-          alert("無法開啟相機，請確認已允許瀏覽器的相機權限（需透過 HTTPS 網址開啟）！");
-          stopCameraScanner();
-        });
+        alert("無法開啟相機，請確認已允許瀏覽器的相機權限！");
+        stopCameraScanner();
       });
     }
 
@@ -2073,45 +1875,35 @@
       }
     }
 
-    // ★ 修復關主畫面閃動：下拉選單只初始化一次，不隨每秒輪詢重建 DOM
     function renderBossView() {
-      const st = BOSS_STATIONS.find(s => s.bossCode === currentSession.bossCode);
-      document.getElementById("boss-badge-code").textContent = st ? `關卡 #${String(st.index).padStart(2, "0")} 關主` : "關主專區";
+      const stations = CONFIG.bossStations || BOSS_STATIONS;
+      const st = stations.find(s => s.bossCode === currentSession.bossCode);
+      document.getElementById("boss-badge-code").textContent = `關主代號：${currentSession.bossCode}`;
+      document.getElementById("boss-header-title").textContent = st ? st.name : "關主審核專區";
       document.getElementById("boss-fail-sec-label").textContent = CONFIG.bossFailPenaltySec;
 
+      const activeCount = getActiveTeamCount();
       const select = document.getElementById("boss-select-team");
-      if (select.options.length !== CONFIG.teamCount) {
-        const currentVal = select.value || "1";
-        select.innerHTML = "";
-        for (let i = 1; i <= CONFIG.teamCount; i++) {
-          const cObj = getTeamColorObj(i);
-          const opt = document.createElement("option");
-          opt.value = i;
-          opt.textContent = `第 ${i} 小隊 — ${cObj.colorName}`;
-          select.appendChild(opt);
-        }
-        select.value = currentVal;
+      const currentVal = (select.value && Number(select.value) <= activeCount) ? select.value : "1";
+      select.innerHTML = "";
+      for (let i = 1; i <= activeCount; i++) {
+        const cObj = getTeamColorObj(i);
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${cObj.colorName} (第 ${i} 小隊)`;
+        select.appendChild(opt);
       }
-      renderBossClueSelector(false);
+      select.value = currentVal;
+      renderBossClueSelector();
     }
 
-    function renderBossClueSelector(forceUpdate = false) {
+    function renderBossClueSelector() {
       const teamId = parseInt(document.getElementById("boss-select-team").value || "1", 10);
       const team = STATE.teams[teamId];
       const unlockedIds = getValidUnlockedClues(team);
       const teamClues = getCluesForTeam(teamId);
       const bossClues = teamClues.filter(c => c.type === "boss" && c.bossCode.toUpperCase() === currentSession.bossCode.toUpperCase());
-      const listToUse = bossClues.length > 0 ? bossClues : [teamClues.filter(c => c.type === "boss")[0]].filter(Boolean);
-
-      const firstClue = listToUse[0];
-      const hasClueFlag = firstClue ? unlockedIds.includes(firstClue.id) : false;
-      const renderKey = `${currentSession.bossCode}_${teamId}_${firstClue ? firstClue.id : 0}_${hasClueFlag}`;
-
-      // 若選取的小隊與發送狀態皆無變化，不重刷 DOM，徹底杜絕手機畫面跳動
-      if (!forceUpdate && renderKey === lastBossRenderKey) {
-        return;
-      }
-      lastBossRenderKey = renderKey;
+      const listToUse = bossClues.length > 0 ? bossClues : teamClues.filter(c => c.type === "boss");
 
       const clueSelect = document.getElementById("boss-select-clue");
       clueSelect.innerHTML = "";
@@ -2119,10 +1911,9 @@
         const hasClue = unlockedIds.includes(c.id);
         const opt = document.createElement("option");
         opt.value = c.id;
-        opt.textContent = `【${c.bossName}】專屬提示 ${hasClue ? "✅(已發送過)" : ""}`;
+        opt.textContent = `提示 #${String(c.id).padStart(2, "0")} — ${c.bossName} ${hasClue ? "✅(已發過)" : ""}`;
         clueSelect.appendChild(opt);
       });
-      clueSelect.disabled = true;
       updateBossPreviewText();
     }
 
@@ -2137,7 +1928,6 @@
       document.getElementById("boss-hint-preview").textContent = clue.hintText;
     }
 
-    // ★ 關主發送前二次確認視窗（防止誤觸送錯隊伍）
     async function bossJudge(action) {
       const teamId = parseInt(document.getElementById("boss-select-team").value, 10);
       const clueId = parseInt(document.getElementById("boss-select-clue").value, 10);
@@ -2146,17 +1936,6 @@
       const unlocked = getValidUnlockedClues(team);
       const teamClues = getCluesForTeam(teamId);
       const clue = teamClues.find(c => c.id === clueId) || teamClues[0];
-
-      const actionDesc = action === "pass"
-        ? "✅ 通過（發送提示）"
-        : `❌ 失敗（+${CONFIG.bossFailPenaltySec}秒 並發送提示）`;
-
-      const isConfirmed = confirm(
-        `請再次確認發送對象：\n\n🎯 關卡：【${clue.bossName}】\n🏃 小隊：【第 ${teamId} 小隊 — ${cObj.colorName}】\n📋 判定：${actionDesc}\n\n確定要發送給這支小隊嗎？`
-      );
-      if (!isConfirmed) return;
-
-      lastBossRenderKey = "";
 
       if (action === "pass") {
         if (!unlocked.includes(clue.id)) unlocked.push(clue.id);
@@ -2170,7 +1949,7 @@
             hint: clue.hintText
           }
         });
-        alert(`已發送【通過＋本關提示】給 第 ${teamId} 小隊（${cObj.colorName}）！`);
+        alert(`已發送【通過＋提示 #${clue.id}】給 ${cObj.colorName}（第 ${teamId} 小隊）！`);
       } else if (action === "fail") {
         if (!unlocked.includes(clue.id)) unlocked.push(clue.id);
         const newPenalty = (team.penaltySec || 0) + CONFIG.bossFailPenaltySec;
@@ -2185,8 +1964,20 @@
             hint: clue.hintText
           }
         });
-        alert(`已對 第 ${teamId} 小隊（${cObj.colorName}）發送【失敗 +${CONFIG.bossFailPenaltySec}秒】與本關提示！`);
+        alert(`已對 ${cObj.colorName}（第 ${teamId} 小隊）發送【失敗 +${CONFIG.bossFailPenaltySec}秒】與提示 #${clue.id}！`);
       }
+    }
+
+    const TEAM_1A2B_SECRETS = {
+      1: "7943", 2: "2318", 3: "3942", 4: "8372",
+      5: "5721", 6: "4873", 7: "9580", 8: "6478",
+      9: "7245", 10: "5243"
+    };
+
+    function getTeam1A2BSecret(teamId) {
+      const angelKey = `A${String(teamId).padStart(2, "0")}`;
+      const fromConfig = CONFIG.angelCodes && CONFIG.angelCodes[angelKey] && CONFIG.angelCodes[angelKey].secret1A2B;
+      return String(fromConfig || TEAM_1A2B_SECRETS[teamId] || CONFIG.default1A2B);
     }
 
     function renderAngelView() {
@@ -2196,19 +1987,16 @@
       const cObj = getTeamColorObj(teamId);
       const secret = getTeam1A2BSecret(teamId);
       const myClues = getCluesForTeam(teamId);
-      const p = team.penaltySec || 0;
 
       document.getElementById("angel-badge-code").textContent = `隨隊小天使 (${team.name})`;
       document.getElementById("angel-header-title").textContent = `${cObj.colorName} 專區`;
       document.getElementById("angel-secret-display").textContent = secret;
-      const penaltyBadge = document.getElementById("angel-team-penalty-badge");
-      if (penaltyBadge) penaltyBadge.textContent = `目前累計獎懲：${p >= 0 ? "+" + p : p} 秒`;
 
       const histEl = document.getElementById("angel-1a2b-history");
       const guesses = (team.angelGuesses || []).filter(g => g && g.guess !== "----");
-      histEl.innerHTML = guesses.map((g, idx) => `
+      histEl.innerHTML = guesses.map(g => `
         <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-          <span class="font-mono font-black text-slate-700">#${guesses.length - idx} 小隊猜：${g.guess}</span>
+          <span class="font-mono font-black text-slate-700">小隊猜：${g.guess}</span>
           <span class="font-mono font-black text-emerald-600 text-sm">${g.result}</span>
         </div>
       `).join("");
@@ -2223,7 +2011,7 @@
           <div class="text-xs font-black text-emerald-700">#${String(clue.id).padStart(2, "0")} ${clue.bossName}</div>
           <div class="text-xs font-bold text-slate-600">${clue.taskDesc}</div>
           <div class="text-xs text-amber-800 font-black bg-amber-50 p-2 rounded-xl border border-amber-200">將發送：${clue.hintText}</div>
-          <button type="button" onclick="angelCompleteTask(${clue.id})" class="w-full ${
+          <button onclick="angelCompleteTask(${clue.id})" class="w-full ${
             done ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-500 text-white shadow"
           } font-black py-3 rounded-xl text-xs transition active:scale-95">
             ${done ? "✅ 已發送提示 (點此可重發)" : "🎉 任務完成 (立即發送提示)"}
@@ -2273,8 +2061,7 @@
       document.getElementById("angel-1a2b-big-text").textContent = resultStr;
 
       const team = STATE.teams[teamId];
-      const existingGuesses = (team.angelGuesses || []).filter(g => g && g.guess !== "----");
-      const newGuesses = [{ guess, result: resultStr }, ...existingGuesses];
+      const newGuesses = [{ guess, result: resultStr }, ...(team.angelGuesses || [])];
       await saveTeamPatch(teamId, { angelGuesses: newGuesses });
       input.value = "";
     }
@@ -2321,6 +2108,20 @@
       }
     }
 
+    // ★ 總關主即時切換現場參賽隊數（8 / 9 / 10 隊）
+    async function masterSetActiveTeamCount(count) {
+      const current = getActiveTeamCount();
+      if (current === count) return;
+      const desc = count === 8
+        ? "將隱藏第 9 小隊（達菲熊）與第 10 小隊（酷洛米）"
+        : count === 9
+          ? "將隱藏第 10 小隊（酷洛米），顯示第 1～9 小隊"
+          : "將顯示全部第 1～10 小隊";
+      if (!confirm(`確定將全場參賽隊數切換為【${count} 隊】嗎？\n（${desc}，所有手機將同步更新）`)) return;
+      STATE.activeTeamCount = count;
+      await saveFullState();
+    }
+
     async function masterUnlockTeamDevice(teamId) {
       const cObj = getTeamColorObj(teamId);
       await saveTeamPatch(teamId, { lockedByDevice: "" });
@@ -2354,10 +2155,23 @@
     }
 
     function renderMasterView() {
+      const activeCount = getActiveTeamCount();
+
+      // 更新 8隊 / 9隊 / 10隊 按鈕高亮狀態
+      [8, 9, 10].forEach(num => {
+        const btn = document.getElementById(`btn-team-count-${num}`);
+        if (!btn) return;
+        if (num === activeCount) {
+          btn.className = "py-1.5 px-2 rounded-xl text-xs font-black border border-amber-600 bg-amber-500 text-slate-950 shadow-sm transition";
+        } else {
+          btn.className = "py-1.5 px-2 rounded-xl text-xs font-black border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition";
+        }
+      });
+
       const grid = document.getElementById("master-teams-grid");
       grid.innerHTML = "";
 
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= activeCount; i++) {
         const t = STATE.teams[i];
         if (!t) continue;
         const unlockedIds = getValidUnlockedClues(t);
@@ -2416,7 +2230,7 @@
             <div class="pt-2 border-t border-slate-200 space-y-2">
               <div class="flex items-center justify-between text-[11px] text-slate-500 font-bold px-1">
                 <span>💡 點擊任一提示列可直接手動【補發 / 取消】該提示</span>
-                <button type="button" onclick="toggleMasterTeamDetail(${i})" class="text-slate-600 underline">收起明細</button>
+                <button onclick="toggleMasterTeamDetail(${i})" class="text-slate-600 underline">收起明細</button>
               </div>
               ${ansSummary}
               ${qSections}
@@ -2437,7 +2251,7 @@
             <div class="text-right flex items-center gap-2">
               ${
                 isDeviceLocked
-                  ? `<button type="button" onclick="masterUnlockTeamDevice(${i})" class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-1 rounded-lg">📱已綁定(解鎖)</button>`
+                  ? `<button onclick="masterUnlockTeamDevice(${i})" class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-1 rounded-lg">📱已綁定(解鎖)</button>`
                   : `<span class="text-[11px] font-bold text-slate-400">未登入</span>`
               }
               <div>
@@ -2447,7 +2261,7 @@
             </div>
           </div>
 
-          <button type="button" onclick="toggleMasterTeamDetail(${i})" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2 px-3 rounded-xl text-xs flex items-center justify-between transition">
+          <button onclick="toggleMasterTeamDetail(${i})" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2 px-3 rounded-xl text-xs flex items-center justify-between transition">
             <span>🔍 點此查看【${cObj.colorName}（${t.name}）】提示與任務狀況 (${unlockedIds.length}/15)</span>
             <i class="fa-solid ${isExpanded ? "fa-chevron-up" : "fa-chevron-down"}"></i>
           </button>
@@ -2457,10 +2271,10 @@
           <div class="grid grid-cols-2 gap-2">
             ${
               isCountingPhone
-                ? `<button type="button" onclick="stopPhoneLifelineCountdown(${i})" class="bg-rose-600 text-white py-2.5 px-2 rounded-xl text-xs font-black animate-pulse shadow">
+                ? `<button onclick="stopPhoneLifelineCountdown(${i})" class="bg-rose-600 text-white py-2.5 px-2 rounded-xl text-xs font-black animate-pulse shadow">
                      ⏹️ 停止手機倒數
                    </button>`
-                : `<button type="button" onclick="masterTriggerLifeline(${i}, 'phone')" class="${
+                : `<button onclick="masterTriggerLifeline(${i}, 'phone')" class="${
                      t.lifelinePhoneUsed
                        ? "bg-slate-100 text-slate-400 border border-slate-200"
                        : "bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300"
@@ -2468,7 +2282,7 @@
                      📱 ${t.lifelinePhoneUsed ? "手機2分鐘(已用/點此重開)" : "啟用：手機 2 分鐘"}
                    </button>`
             }
-            <button type="button" onclick="masterTriggerLifeline(${i}, 'word')" class="${
+            <button onclick="masterTriggerLifeline(${i}, 'word')" class="${
               t.lifelineWordUsed
                 ? "bg-slate-100 text-slate-400 border border-slate-200"
                 : "bg-purple-50 hover:bg-purple-100 text-purple-800 border-2 border-purple-300"
@@ -2477,19 +2291,14 @@
             </button>
           </div>
 
-          <!-- ★ 新增：總關主違規扣分 (+10秒) 按鈕 -->
-          <button type="button" onclick="addTeamPenalty10Sec(${i}, '總關主')" class="w-full bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 text-rose-700 font-black py-2.5 px-3 rounded-xl text-xs active:scale-95 transition">
-            ⚠️ 違規扣分：時間 +10 秒（同步顯示於小隊畫面）
-          </button>
-
           <div>
             ${
               (t.stopTime && t.stopTime > 0)
                 ? `<div class="bg-emerald-50 border-2 border-emerald-400 text-emerald-800 text-xs font-black p-2.5 rounded-xl flex items-center justify-between">
                      <span>🏁 第 ${t.finishOrder} 隊停錶 ｜ ${t.answerSubmitted ? `已交卷 (+${t.quizScore}分)` : "手機作答中..."}</span>
-                     <button type="button" onclick="masterResumeTeamTimer(${i})" class="text-[11px] underline text-slate-500 ml-2">恢復計時</button>
+                     <button onclick="masterResumeTeamTimer(${i})" class="text-[11px] underline text-slate-500 ml-2">恢復計時</button>
                    </div>`
-                : `<button type="button" onclick="masterStopTeamTimer(${i})" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3 rounded-xl text-xs shadow transition">
+                : `<button onclick="masterStopTeamTimer(${i})" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3 rounded-xl text-xs shadow transition">
                      🛑 我有答案了!!（停止計時並開放該隊作答）
                    </button>`
             }
@@ -2539,8 +2348,9 @@
       const team = STATE.teams[teamId];
       if (!team || (team.stopTime && team.stopTime > 0)) return;
 
+      const maxCount = CONFIG.teamCount || 10;
       let maxOrder = 0;
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= maxCount; i++) {
         const ord = (STATE.teams[i] && STATE.teams[i].finishOrder) ? STATE.teams[i].finishOrder : 0;
         if (ord > maxOrder) maxOrder = ord;
       }
@@ -2573,10 +2383,12 @@
     }
 
     async function masterStartAllTimers() {
-      if (!confirm("確定全場正式開始計時嗎？（所有小隊手機將同步從 00:00 開始跑錶！）")) return;
+      const activeCount = getActiveTeamCount();
+      if (!confirm(`確定全場（共 ${activeCount} 隊）正式開始計時嗎？（所有小隊手機將同步從 00:00 開始跑錶！）`)) return;
       const now = Date.now();
+      const maxCount = CONFIG.teamCount || 10;
       STATE.finishCounter = 0;
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= maxCount; i++) {
         if (!STATE.teams[i]) STATE.teams[i] = createSingleTeamObj(i);
         const t = STATE.teams[i];
         t.startTime = now;
@@ -2604,31 +2416,27 @@
 
     async function masterResetKeepDevices() {
       closeLoginPanels();
-      const prevEpoch = STATE.resetEpoch || 0;
+      const maxCount = CONFIG.teamCount || 10;
       STATE.finishCounter = 0;
       STATE.kahootStage = 1;
-      STATE.resetEpoch = prevEpoch;
-      for (let i = 1; i <= CONFIG.teamCount; i++) {
+      for (let i = 1; i <= maxCount; i++) {
         const prevLock = (STATE.teams[i] && STATE.teams[i].lockedByDevice) ? STATE.teams[i].lockedByDevice : "";
         STATE.teams[i] = createSingleTeamObj(i);
         STATE.teams[i].lockedByDevice = prevLock;
       }
       await saveFullState();
       updateLiveTimers();
-      alert("已完成【歸零待機】！全場時間維持在 00:00 且提示已清空，各小隊、關主與小天使已綁定的手機無須重新登入。");
+      alert("已完成【歸零待機】！全場時間維持在 00:00 且提示已清空，各小隊已綁定的手機無須重新登入。");
     }
 
-    // ★ 徹底重置全場：更新 resetEpoch，強制登出全部小隊、關主與小天使手機
     async function masterResetGame() {
       closeLoginPanels();
+      const keepCount = getActiveTeamCount();
       STATE = createInitialState();
-      STATE.resetEpoch = Date.now();
-      if (currentSession) {
-        saveRoleSession(currentSession);
-      }
+      STATE.activeTeamCount = keepCount;
       await saveFullState();
       updateLiveTimers();
-      alert("已完成【徹底重置全場】！所有進度與手機綁定（含小隊、關主、小天使）皆已清空並退回首頁，時間維持在 00:00 等待開賽。");
+      alert(`已完成【徹底重置全場】！目前維持 ${keepCount} 隊設定，所有進度與手機綁定皆已清空，時間維持在 00:00 等待開賽。`);
     }
 
     async function setKahootStage(stage) {
@@ -2770,54 +2578,6 @@
     function closePrintModal() {
       document.getElementById("print-modal").classList.add("hidden");
     }
-
-    // 強制將所有 HTML onclick 會呼叫的函式綁定至 window 全域物件
-    Object.assign(window, {
-      openLoginPanel,
-      closeLoginPanels,
-      handleBackdropClick,
-      loginAsTeam,
-      loginAsBoss,
-      loginAsAngel,
-      loginAsMaster,
-      superSwitchToBoss,
-      superSwitchToAngel,
-      superJumpToMaster,
-      openLogoutModal,
-      confirmLogoutWithPin,
-      addTeamPenalty10Sec,
-      stopPhoneLifelineCountdown,
-      stopAllPhoneLifelines,
-      toggleHaveAnswerFloatingBox,
-      closeHaveAnswerFloatingBox,
-      toggleBossFloatingBox,
-      closeBossFloatingBox,
-      toggleCardFloatingBox,
-      closeCardFloatingBox,
-      clickCloudFolder,
-      clearActiveClue,
-      submitFinalAnswers,
-      toggleCameraScanner,
-      renderBossClueSelector,
-      updateBossPreviewText,
-      bossJudge,
-      checkAngel1A2B,
-      angelCompleteTask,
-      switchMasterTab,
-      masterUnlockTeamDevice,
-      masterToggleSingleClue,
-      toggleMasterTeamDetail,
-      masterTriggerLifeline,
-      masterStopTeamTimer,
-      masterResumeTeamTimer,
-      masterStartAllTimers,
-      masterResetKeepDevices,
-      masterResetGame,
-      setKahootStage,
-      closeFullscreenAlert,
-      openPrintModal,
-      closePrintModal
-    });
 
     updateCloudBadge();
     initLobby();
