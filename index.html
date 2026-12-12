@@ -727,11 +727,11 @@
       firebaseUrl: "https://gofighting-4d19f-default-rtdb.asia-southeast1.firebasedatabase.app",
       gameTitle: "關關難過關關過",
       teamCount: 10,
-      superPin: "1123",
-      masterPin: "1123",
-      masterPins: ["1123", "20040521", "19951004"],
+      superPin: "7062",
+      masterPin: "7062",
+      masterPins: ["7062", "20040521", "19951004"],
       angelPin: "8888",
-      switchPin: "1123",
+      switchPin: "7062",
       teamColors: DEFAULT_TEAM_COLORS,
       bossStations: BOSS_STATIONS,
       bossFailPenaltySec: 60,
@@ -748,14 +748,19 @@
     if (!CONFIG.firebaseUrl) {
       CONFIG.firebaseUrl = "https://gofighting-4d19f-default-rtdb.asia-southeast1.firebasedatabase.app";
     }
-    const SUPER_PIN = "1123";
-    const VALID_MASTER_PINS = ["1123", "20040521", "19951004", String(CONFIG.masterPin || "1123"), String(CONFIG.switchPin || "1123")];
+
+    // ★ 最高權限密碼僅限 7062 / 20040521 / 19951004（已完全移除 1123，讓 1123 專屬於 B06 明爭暗鬥）
+    const SUPER_PIN = "7062";
+    const VALID_MASTER_PINS = ["7062", "20040521", "19951004"];
 
     function isValidMasterOrAdminPin(pin) {
-      const p = String(pin || "").trim();
-      if (!p) return false;
+      const p = String(pin || "").trim().toUpperCase();
+      if (!p || p === "1123") return false;
       if (VALID_MASTER_PINS.includes(p)) return true;
-      if (Array.isArray(CONFIG.masterPins) && CONFIG.masterPins.map(String).includes(p)) return true;
+      if (Array.isArray(CONFIG.masterPins)) {
+        const extraPins = CONFIG.masterPins.map(x => String(x).trim().toUpperCase()).filter(x => x !== "1123");
+        if (extraPins.includes(p)) return true;
+      }
       return false;
     }
 
@@ -1220,7 +1225,7 @@
       applySessionRole();
     }
 
-    // ★ 全欄位自動對應版：關主專屬代號驗證（支援 ABC123 對應 B02 等所有 config.js 結構）
+    // ★ 全欄位自動對應版：關主專屬代號驗證（支援 1123 對應 B06 明爭暗鬥等所有 config.js 結構）
     function resolveStationFromHint(hintVal, stations) {
       if (hintVal === null || hintVal === undefined) return null;
       const h = String(hintVal).trim().toUpperCase();
@@ -1256,7 +1261,7 @@
       const code = rawInput.toUpperCase();
       const stations = CONFIG.bossStations || BOSS_STATIONS;
 
-      // 1. 最高權限密碼 (1123 / 20040521 / 19951004)
+      // 1. 最高權限密碼 (僅限 7062 / 20040521 / 19951004)
       if (isValidMasterOrAdminPin(code)) {
         closeLoginPanels();
         saveRoleSession({ role: "boss", bossCode: "B01", isSuperAdmin: true });
@@ -1297,7 +1302,7 @@
       for (const bucket of bossBuckets) {
         if (matchedStation) break;
 
-        // 寫法 A：以關主代號 (如 ABC123) 當作 Key
+        // 寫法 A：以關主代號 (如 1123 / ABC123) 當作 Key
         for (const [k, v] of Object.entries(bucket)) {
           if (String(k).trim().toUpperCase() === code) {
             if (typeof v === "string" || typeof v === "number") {
