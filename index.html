@@ -4,24 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>關關難過關關過 - 實境解謎</title>
-  <script>
-    // ==========================================
-    // 🌐 內建瀏覽器偵測與強制跳轉外部瀏覽器 (LINE / FB / IG)
-    // ==========================================
-    (function () {
-      try {
-        var ua = navigator.userAgent || navigator.vendor || window.opera || "";
-        var isLine = /Line\//i.test(ua);
-        if (isLine) {
-          var url = new URL(window.location.href);
-          if (!url.searchParams.has("openExternalBrowser")) {
-            url.searchParams.set("openExternalBrowser", "1");
-            window.location.replace(url.toString());
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -51,35 +33,36 @@
 <body class="min-h-screen pb-16">
 
   <!-- ==========================================
-       🌐 強制跳轉外部瀏覽器全螢幕引導遮罩 (當仍在 LINE / FB / IG 內建瀏覽器時顯示)
+       🌐 外部瀏覽器引導遮罩 (偵測到 LINE / FB / IG 內建瀏覽器時顯示)
   =========================================== -->
-  <div id="inapp-browser-blocker" class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-5 no-print">
+  <div id="inapp-browser-blocker" class="fixed inset-0 z-[100] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-5 no-print">
     <div class="w-full max-w-sm bg-white border-4 border-amber-400 rounded-3xl p-6 text-center space-y-4 shadow-2xl animate-pop-in">
-      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto">
         <i class="fa-solid fa-compass"></i>
       </div>
-      <h2 class="text-2xl font-black text-slate-900">請使用外部瀏覽器開啟</h2>
-      <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
-        偵測到你目前使用 <span class="text-rose-600 font-black">LINE 或社群軟體內建瀏覽器</span>，這會導致<span class="underline">相機無法掃描 QR 碼</span>或<span class="underline">小隊進度遺失</span>！
+      <h2 class="text-xl font-black text-slate-900">建議切換至外部瀏覽器</h2>
+      <p class="text-xs font-bold text-slate-600 leading-relaxed">
+        LINE / 社群內建瀏覽器可能無法開啟相機掃描 QR 碼，請點擊下方按鈕切換至 Chrome 或 Safari：
       </p>
 
-      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-left space-y-2 text-xs font-black text-slate-800">
-        <div class="text-amber-800">📱 請依照以下步驟切換至 Chrome / Safari：</div>
-        <div>1. 點擊畫面右上角（或右下角）的 <span class="bg-white px-2 py-0.5 rounded border border-amber-300 text-rose-600">⋮</span> 或 <span class="bg-white px-2 py-0.5 rounded border border-amber-300 text-rose-600">分享圖示</span></div>
-        <div>2. 選擇 <span class="text-blue-600">【在預設瀏覽器中開啟】</span> 或 <span class="text-blue-600">【以 Safari 開啟】</span></div>
-      </div>
-
-      <div class="space-y-2 pt-1">
-        <button id="btn-force-chrome-intent" onclick="tryOpenExternalBrowser()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-3.5 rounded-2xl text-sm shadow-lg transition">
-          🚀 嘗試直接跳轉外部瀏覽器
+      <div class="space-y-2.5 pt-1">
+        <a id="btn-ios-safari-jump" href="#" class="hidden block w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-3.5 rounded-2xl text-sm shadow-lg transition">
+          🧭 iPhone 一鍵用 Safari 開啟
+        </a>
+        <button id="btn-android-intent-jump" onclick="tryOpenExternalBrowser()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-3.5 rounded-2xl text-sm shadow-lg transition">
+          🚀 一鍵用外部瀏覽器開啟
         </button>
         <button onclick="copyGameUrlForExternal()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black py-3 rounded-2xl text-xs shadow transition">
-          📋 複製網址（手動貼到 Chrome / Safari）
+          📋 複製網址（貼到 Chrome / Safari）
         </button>
       </div>
 
-      <button onclick="dismissInAppBlocker()" class="text-[11px] font-bold text-slate-400 underline pt-1">
-        我已使用外部瀏覽器，繼續進入
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-700 text-left leading-relaxed">
+        若按上方按鈕未自動跳轉，請點畫面角落的 <b>「⋮」</b> 或 <b>「分享／指南針圖示」</b>，選擇<b>「在預設瀏覽器中開啟」</b>。
+      </div>
+
+      <button onclick="dismissInAppBlocker()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2.5 rounded-xl text-xs transition">
+        先直接進入遊戲畫面 ➔
       </button>
     </div>
   </div>
@@ -593,39 +576,47 @@
 
   <script>
     // ==========================================
-    // 🌐 內建瀏覽器檢查與跳轉控制
+    // 🌐 內建瀏覽器檢查與雙系統外部瀏覽器跳轉控制
     // ==========================================
     function checkInAppBrowserEnvironment() {
       const ua = navigator.userAgent || navigator.vendor || window.opera || "";
       const isLine = /Line\//i.test(ua);
       const isOtherInApp = /(FBAN|FBAV|Instagram|MicroMessenger|Threads|Twitter|Snapchat)/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
       const dismissed = sessionStorage.getItem("INAPP_BLOCKER_DISMISSED") === "1";
 
-      if ((isLine || isOtherInApp) && !dismissed) {
-        const blocker = document.getElementById("inapp-browser-blocker");
-        if (blocker) blocker.classList.remove("hidden");
+      if (isLine || isOtherInApp) {
+        const cleanUrl = window.location.origin + window.location.pathname;
+        const iosBtn = document.getElementById("btn-ios-safari-jump");
+        const androidBtn = document.getElementById("btn-android-intent-jump");
+
+        if (isIOS && iosBtn) {
+          iosBtn.href = "x-safari-" + cleanUrl;
+          iosBtn.classList.remove("hidden");
+          if (androidBtn) androidBtn.classList.add("hidden");
+        }
+
+        if (!dismissed) {
+          const blocker = document.getElementById("inapp-browser-blocker");
+          if (blocker) blocker.classList.remove("hidden");
+          if (isAndroid) {
+            setTimeout(() => { tryOpenExternalBrowser(); }, 300);
+          }
+        }
       }
     }
 
     function tryOpenExternalBrowser() {
       const ua = navigator.userAgent || "";
       const isAndroid = /Android/i.test(ua);
-      const isLine = /Line\//i.test(ua);
-
-      if (isLine) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("openExternalBrowser", "1");
-        window.location.href = url.toString();
-        return;
-      }
+      const cleanHostPath = window.location.host + window.location.pathname;
 
       if (isAndroid) {
-        const hostAndPath = window.location.host + window.location.pathname + window.location.search;
-        window.location.href = `intent://${hostAndPath}#Intent;scheme=https;package=com.android.chrome;end`;
+        window.location.href = `intent://${cleanHostPath}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
         return;
       }
-
-      alert("iPhone 請點擊畫面右下角（或右上角）的「分享 / ⋯」按鈕，選擇【以 Safari 開啟】即可！");
+      alert("iPhone 請點擊上方藍色「iPhone 一鍵用 Safari 開啟」按鈕，或點畫面右下角「分享／指南針」選擇【以 Safari 開啟】！");
     }
 
     function copyGameUrlForExternal() {
