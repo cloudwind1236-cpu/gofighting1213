@@ -108,7 +108,7 @@
             <span class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">⚔️</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">2. 我是關主</span>
           </div>
-          <span class="text-xs font-black bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入密碼</span>
+          <span class="text-xs font-black bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
         </button>
 
         <button onclick="openLoginPanel('angel')" class="w-full flex items-center justify-between bg-white hover:bg-emerald-50/50 active:scale-[0.98] border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
@@ -116,7 +116,7 @@
             <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">👼</span>
             <span class="text-lg sm:text-xl font-black text-slate-800">3. 我是隨隊小天使</span>
           </div>
-          <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入密碼</span>
+          <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full shrink-0">點擊輸入代號</span>
         </button>
 
         <button onclick="openLoginPanel('master')" class="w-full flex items-center justify-between bg-white hover:bg-amber-50/50 active:scale-[0.98] border-2 border-amber-500 rounded-2xl p-4 sm:p-5 transition shadow-md">
@@ -146,7 +146,7 @@
           <div id="lobby-team-grid" class="grid grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto p-0.5"></div>
         </div>
 
-        <!-- 彈窗 2：關主專屬密碼 -->
+        <!-- 彈窗 2：關主專屬代號 -->
         <div id="login-panel-boss" class="hidden bg-white border-2 border-rose-500 rounded-3xl p-5 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 class="font-black text-lg text-rose-600">我是關主</h3>
@@ -155,7 +155,7 @@
             </button>
           </div>
           <div class="space-y-3">
-            <input id="input-boss-code" type="password" placeholder="請輸入關主專屬密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <input id="input-boss-code" type="password" placeholder="請輸入關主專屬代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-rose-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
             <button onclick="loginAsBoss()" class="w-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認進入
             </button>
@@ -172,7 +172,7 @@
           </div>
           <div class="space-y-3">
             <select id="select-angel-team" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black text-center text-base"></select>
-            <input id="input-angel-code" type="password" placeholder="請輸入小天使專屬密碼" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
+            <input id="input-angel-code" type="password" placeholder="請輸入小天使專屬代號" class="w-full min-w-0 box-border bg-slate-50 border-2 border-slate-300 focus:border-emerald-500 outline-none rounded-xl px-4 py-3.5 text-slate-800 font-black uppercase tracking-widest text-center text-base">
             <button onclick="loginAsAngel()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black py-3.5 rounded-xl text-base shadow-lg transition">
               確認綁定小隊
             </button>
@@ -1220,11 +1220,37 @@
       applySessionRole();
     }
 
-    // ★ 關主專屬密碼嚴格驗證（禁止直接輸入 B01~B10 或關卡名稱免密碼進入）
+    // ★ 全欄位自動對應版：關主專屬代號驗證（支援 ABC123 對應 B02 等所有 config.js 結構）
+    function resolveStationFromHint(hintVal, stations) {
+      if (hintVal === null || hintVal === undefined) return null;
+      const h = String(hintVal).trim().toUpperCase();
+      if (!h) return null;
+      return stations.find(s =>
+        s.bossCode.toUpperCase() === h ||
+        s.name.toUpperCase() === h ||
+        String(s.index) === h ||
+        `B${String(s.index).padStart(2, "0")}` === h
+      ) || null;
+    }
+
+    function objectContainsSecret(obj, upperCode, forbiddenValues) {
+      if (obj === null || obj === undefined) return false;
+      if (typeof obj === "string" || typeof obj === "number") {
+        const v = String(obj).trim().toUpperCase();
+        return v === upperCode && !forbiddenValues.includes(v);
+      }
+      if (typeof obj === "object") {
+        for (const val of Object.values(obj)) {
+          if (objectContainsSecret(val, upperCode, forbiddenValues)) return true;
+        }
+      }
+      return false;
+    }
+
     function loginAsBoss() {
       const rawInput = document.getElementById("input-boss-code").value.trim();
       if (!rawInput) {
-        alert("請輸入關主密碼！");
+        alert("請輸入關主代號！");
         return;
       }
       const code = rawInput.toUpperCase();
@@ -1238,59 +1264,121 @@
         return;
       }
 
-      // 2. 嚴格阻擋直接輸入 B01~B10 或關卡中文名稱
-      const isDirectStationCode = stations.some(
-        s => s.bossCode.toUpperCase() === code || s.name === rawInput
-      );
-      if (isDirectStationCode) {
-        alert("請輸入【關主專屬密碼】，不可直接輸入關卡代號 (B01~B10) 進入！");
+      // 2. 確認 config.js 已正確載入
+      if (!window.CUSTOM_GAME_CONFIG) {
+        alert("⚠️ 尚未讀取到 config.js 設定檔，請檢查 config.js 語法是否完整無誤！");
         return;
       }
 
-      // 3. 比對 config.js 中各關主的專屬密碼
-      let matchedStation = null;
-
-      if (CONFIG.bossCodes && typeof CONFIG.bossCodes === "object") {
-        if (CONFIG.bossCodes[rawInput] || CONFIG.bossCodes[code]) {
-          const entry = CONFIG.bossCodes[rawInput] || CONFIG.bossCodes[code];
-          const bCode = (entry.bossCode || "").toUpperCase();
-          matchedStation = stations.find(s => s.bossCode.toUpperCase() === bCode) || stations[0];
-        } else {
-          for (const st of stations) {
-            const bKey = st.bossCode.toUpperCase();
-            const entry = CONFIG.bossCodes[bKey] || CONFIG.bossCodes[st.bossCode];
-            const pinVal = (entry && typeof entry === "object") ? (entry.pin || entry.password) : entry;
-            if (pinVal && String(pinVal).trim().toUpperCase() === code) {
-              matchedStation = st;
-              break;
-            }
-          }
-        }
+      // 3. 阻擋直接輸入 B01~B10 或關卡中文名稱免代號進入
+      const forbidden = [];
+      stations.forEach(s => {
+        forbidden.push(s.bossCode.toUpperCase());
+        forbidden.push(`B${s.index}`);
+        forbidden.push(s.name.toUpperCase());
+      });
+      if (forbidden.includes(code)) {
+        alert("請輸入【關主專屬代號】，不可直接輸入關卡編號 (B01~B10) 或關名進入！");
+        return;
       }
 
-      if (!matchedStation && CONFIG.bossPins && typeof CONFIG.bossPins === "object") {
-        for (const st of stations) {
-          const pinVal = CONFIG.bossPins[st.bossCode] || CONFIG.bossPins[st.bossCode.toUpperCase()] || CONFIG.bossPins[st.index];
-          if (pinVal && String(pinVal).trim().toUpperCase() === code) {
+      let matchedStation = null;
+
+      // 4. 自動對應 config.js 中各種關主代號寫法
+      const bossBuckets = [
+        CONFIG.bossCodes,
+        CONFIG.bossPins,
+        CONFIG.bossPasswords,
+        CONFIG.stationCodes,
+        CONFIG.stationPins,
+        CONFIG.bosses
+      ].filter(b => b && typeof b === "object");
+
+      for (const bucket of bossBuckets) {
+        if (matchedStation) break;
+
+        // 寫法 A：以關主代號 (如 ABC123) 當作 Key
+        for (const [k, v] of Object.entries(bucket)) {
+          if (String(k).trim().toUpperCase() === code) {
+            if (typeof v === "string" || typeof v === "number") {
+              matchedStation = resolveStationFromHint(v, stations);
+            } else if (v && typeof v === "object") {
+              for (const subVal of Object.values(v)) {
+                matchedStation = resolveStationFromHint(subVal, stations);
+                if (matchedStation) break;
+              }
+            }
+            if (matchedStation) break;
+          }
+        }
+        if (matchedStation) break;
+
+        // 寫法 B：以 B01~B10 / 關卡名稱當作 Key，或陣列物件內含關主代號
+        for (const [k, v] of Object.entries(bucket)) {
+          let st = resolveStationFromHint(k, stations);
+          if (!st && v && typeof v === "object") {
+            for (const subVal of Object.values(v)) {
+              st = resolveStationFromHint(subVal, stations);
+              if (st) break;
+            }
+          }
+          if (st && objectContainsSecret(v, code, forbidden)) {
             matchedStation = st;
             break;
           }
         }
       }
 
-      if (!matchedStation) {
-        matchedStation = stations.find(s => {
-          const pinVal = s.pin || s.password;
-          return pinVal && String(pinVal).trim().toUpperCase() === code;
-        });
+      // 寫法 C：關主代號直接寫在 CONFIG.bossStations 陣列內
+      if (!matchedStation && Array.isArray(CONFIG.bossStations)) {
+        for (const st of CONFIG.bossStations) {
+          if (objectContainsSecret(st, code, forbidden)) {
+            matchedStation = resolveStationFromHint(st.bossCode || st.index || st.name, stations) || st;
+            break;
+          }
+        }
       }
 
+      // 寫法 D：掃描 CONFIG 中其他可能自訂的關主代號物件 (排除小天使與題庫欄位)
+      if (!matchedStation) {
+        const skipKeys = ["angelCodes", "angelPins", "teamQuestions", "teamClues", "teamColors", "questions", "masterPins", "bossStations"];
+        for (const [cfgKey, cfgVal] of Object.entries(CONFIG)) {
+          if (skipKeys.includes(cfgKey) || !cfgVal || typeof cfgVal !== "object") continue;
+          for (const [k, v] of Object.entries(cfgVal)) {
+            if (String(k).trim().toUpperCase() === code) {
+              matchedStation = resolveStationFromHint(v, stations);
+              if (!matchedStation && v && typeof v === "object") {
+                for (const subVal of Object.values(v)) {
+                  matchedStation = resolveStationFromHint(subVal, stations);
+                  if (matchedStation) break;
+                }
+              }
+            }
+            if (!matchedStation) {
+              let st = resolveStationFromHint(k, stations);
+              if (!st && v && typeof v === "object") {
+                for (const subVal of Object.values(v)) {
+                  st = resolveStationFromHint(subVal, stations);
+                  if (st) break;
+                }
+              }
+              if (st && objectContainsSecret(v, code, forbidden)) {
+                matchedStation = st;
+              }
+            }
+            if (matchedStation) break;
+          }
+          if (matchedStation) break;
+        }
+      }
+
+      // 寫法 E：單一通用關主代號
       if (!matchedStation && CONFIG.bossPin && String(CONFIG.bossPin).trim().toUpperCase() === code) {
         matchedStation = stations[0];
       }
 
       if (!matchedStation) {
-        alert("關主密碼錯誤！請確認輸入的是正確的關主專屬密碼。");
+        alert("關主代號錯誤！請確認輸入的是正確的關主專屬代號。");
         return;
       }
 
@@ -1313,7 +1401,7 @@
         return;
       }
       if (!code) {
-        alert("請輸入小天使專屬密碼！");
+        alert("請輸入小天使專屬代號！");
         return;
       }
 
