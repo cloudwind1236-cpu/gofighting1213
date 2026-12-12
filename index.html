@@ -704,7 +704,7 @@
     }
 
     function isTeamAnswerCorrect(teamId, qId, userAns) {
-      const clean = (str) => String(str || "").replace(/[\s,，。、！!？?「」『』《》〈〉()（）:：；;\/\\\-—_]/g, "").toUpperCase();
+      const clean = (str) => String(str || "").replace(/[\s,，。．.、！!？?「」『』""''“”《》〈〉()（）:：；;+＋\/\\\-—_・·]/g, "").toUpperCase();
       const cleanedUser = clean(userAns);
       if (!cleanedUser) return false;
 
